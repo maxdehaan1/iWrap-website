@@ -94,25 +94,41 @@
   </div>
 </section>
 
-<!-- Direct onder de hero: meer echt werk, met de kleur erbij (dezelfde namen als op /voorbeelden). -->
-<section class="vb-sectie">
+<!-- Direct onder de hero: drie voorbeelden als voor/na-schuif, elk bij de klacht die je op de voorfoto
+     ziet (Max, 28 november 2026: "op de homepagina wil ik de voorbeelden ook met sliders. kies hiervoor
+     de 3 beste voorbeelden ... en combineer het ook meteen met het blok van [de klachten]. dat maakt
+     alles iets compacter"). Wie zijn klacht herkent, klikt eronder: die staat dan meteen in de aanvraag
+     (offerte.js, KLACHTEN). De andere drie klachten staan eronder als knopjes. Dezelfde paren staan op
+     /voorbeelden (#groen, #onderdorpel-van-voren, #kozijnhoek). -->
+<section class="kv-sectie">
   <div class="wrap">
     <div class="sectie-kop midden">
-      <p class="opschrift">Voorbeelden</p>
-      <h2>Zo ziet het eruit als we klaar zijn</h2>
-      <p>Geen renders en geen voorbeelden van een fabrikant: dit zijn foto's van onze
-      eigen klussen. In wit, crème, groen en antraciet.</p>
+      <p class="opschrift">Herken je dit?</p>
+      <h2>Dit zijn de klachten waar we voor komen</h2>
+      <p>Sleep over een foto om te zien hoe het wordt. Klik op wat je herkent, dan staat het meteen goed
+      in je aanvraag.</p>
     </div>
-    <!-- Elke foto is een link naar dat voorbeeld op /voorbeelden, waar de voor/na-schuif staat (Max, 26 november
-         2026). Bij aanwijzen komt de foto omhoog en verschijnt "Voor en na" (home.css, "Voorbeelden op de homepage"). -->
-    <div class="strook strook-bijschrift verschijn">
-      <a class="vb-tegel" href="/voorbeelden#klein-raam"><figure><span class="vb-beeld"><x-beeld src="project-raam-v2-na" sizes="(max-width:560px) 50vw, 270px" alt="Klein crème kozijn na het herstel, rondom strak en egaal"><span class="vb-hint" aria-hidden="true"><span class="vb-hint-tekst">Voor en na</span>{{vb-pijl}}</span></span><figcaption><span class="sr-only">Voor en na bekijken: </span>Klein raam &middot; crème</figcaption></figure></a>
-      <a class="vb-tegel" href="/voorbeelden#groen"><figure><span class="vb-beeld"><x-beeld src="project-groen-v3-na" sizes="(max-width:560px) 50vw, 270px" alt="Groene onderdorpel in RAL 6009 na het herstel, egaal met houtnerf"><span class="vb-hint" aria-hidden="true"><span class="vb-hint-tekst">Voor en na</span>{{vb-pijl}}</span></span><figcaption><span class="sr-only">Voor en na bekijken: </span>Groen &middot; RAL 6009</figcaption></figure></a>
-      <a class="vb-tegel" href="/voorbeelden#antraciet"><figure><span class="vb-beeld"><x-beeld src="project-antraciet-v2-na" sizes="(max-width:560px) 50vw, 270px" alt="Antracietgrijze tussendorpel van een deur na het herstel"><span class="vb-hint" aria-hidden="true"><span class="vb-hint-tekst">Voor en na</span>{{vb-pijl}}</span></span><figcaption><span class="sr-only">Voor en na bekijken: </span>Antracietgrijs &middot; RAL 7016</figcaption></figure></a>
-      <a class="vb-tegel" href="/voorbeelden#verbinding"><figure><span class="vb-beeld"><x-beeld src="project-verbinding-v2-na" sizes="(max-width:560px) 50vw, 270px" alt="Witte verbinding van stijl en dorpel, de nieuwe folie strak om de hoek"><span class="vb-hint" aria-hidden="true"><span class="vb-hint-tekst">Voor en na</span>{{vb-pijl}}</span></span><figcaption><span class="sr-only">Voor en na bekijken: </span>Wit &middot; houtnerffolie</figcaption></figure></a>
+    <div class="kv-raster verschijn">
+      <figure class="kv">
+        {{schuif:groen-v3|(max-width:760px) calc(100vw - 48px), 380px|Groene onderdorpel voor het herstel: verweerd, met witte strepen en kale plekken|Dezelfde groene onderdorpel na het herstel: egaal groen met houtnerf}}
+        <figcaption><a href="/offerte?klacht=verweerd"><span class="kv-titel">Verweerd of gebarsten</span><span class="pijl">Dit herken ik</span></a></figcaption>
+      </figure>
+      <figure class="kv">
+        {{schuif:dorpel-wit-v2|(max-width:760px) calc(100vw - 48px), 380px|Witte onderdorpel voor het herstel: de folie is gebarsten en een stuk is losgekomen|Dezelfde onderdorpel na het herstel: strak en egaal|74}}
+        <figcaption><a href="/offerte?klacht=laat-los"><span class="kv-titel">Folie laat los of bladdert</span><span class="pijl">Dit herken ik</span></a></figcaption>
+      </figure>
+      <figure class="kv">
+        {{schuif:hoek-v4|(max-width:760px) calc(100vw - 48px), 380px|Kozijnhoek voor het herstel: de folie is opengescheurd en de gele lijmlaag is zichtbaar|Dezelfde kozijnhoek na het herstel: strak en egaal, zonder naad|76}}
+        <figcaption><a href="/offerte?klacht=lijmlaag"><span class="kv-titel">Je ziet er iets geels onder</span><span class="pijl">Dit herken ik</span></a></figcaption>
+      </figure>
     </div>
-    <div class="knoprij sectie-voet">
-      <a class="knop knop-tweede" href="/voorbeelden">Meer voorbeelden bekijken</a>
+    <div class="kv-voet">
+      <p class="kv-meer"><span>Iets anders?</span>
+        <a href="/offerte?klacht=blaasjes">Blaasjes of scheuren</a>
+        <a href="/offerte?klacht=spanningsplooien">Plooien of kreukels</a>
+        <a href="/offerte?klacht=scheuren">Krassen of stootschade</a>
+      </p>
+      <a class="knop knop-tweede" href="/voorbeelden">Meer voorbeelden</a>
     </div>
   </div>
 </section>
@@ -136,67 +152,6 @@
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="sectie-kop midden">
-      <p class="opschrift">Herken je dit?</p>
-      <h2>Dit zijn de klachten waar we voor komen</h2>
-      <p>Klik op wat je ziet — dan staat het meteen goed in je aanvraag en hoeven we
-      er niet over te mailen.</p>
-    </div>
-
-    <div class="klachten verschijn">
-      <a class="klacht" href="/offerte?klacht=verweerd">
-        <div class="beeld"><x-beeld src="voor-gebarsten-dorpel" sizes="(max-width:700px) calc(100vw - 48px), 320px" alt="Onderdorpel waarvan de folie is verweerd en opengebarsten"></div>
-        <div class="tekst">
-          <h3>Verweerd of gebarsten</h3>
-          <p>Het oppervlak is ruw geworden en begint open te barsten, meestal aan de zonkant.</p>
-          <span class="pijl">Dit herken ik</span>
-        </div>
-      </a>
-      <a class="klacht" href="/offerte?klacht=laat-los">
-        <div class="beeld"><x-beeld src="klacht-folie-los" sizes="(max-width:700px) calc(100vw - 48px), 320px" alt="Folie die loslaat van een kunststof onderdorpel, met een opgekrulde flap"></div>
-        <div class="tekst">
-          <h3>Folie laat los of bladdert</h3>
-          <p>De laag komt omhoog en krult op, vaak eerst bij een naad of een hoek.</p>
-          <span class="pijl">Dit herken ik</span>
-        </div>
-      </a>
-      <a class="klacht" href="/offerte?klacht=blaasjes">
-        <div class="beeld"><x-beeld src="klacht-blaasjes" sizes="(max-width:700px) calc(100vw - 48px), 320px" alt="Blaasjes en scheuren in de folie van een kunststof kozijn"></div>
-        <div class="tekst">
-          <h3>Blaasjes of scheuren</h3>
-          <p>Bobbels onder de folie die later openscheuren.</p>
-          <span class="pijl">Dit herken ik</span>
-        </div>
-      </a>
-      <a class="klacht" href="/offerte?klacht=lijmlaag">
-        <div class="beeld"><x-beeld src="klacht-lijmlaag" sizes="(max-width:700px) calc(100vw - 48px), 320px" alt="Losgescheurde witte folie met de gele lijmlaag eronder zichtbaar"></div>
-        <div class="tekst">
-          <h3>Je ziet er iets geels onder</h3>
-          <p>Dat is de lijmlaag, zichtbaar geworden waar de folie is losgescheurd.</p>
-          <span class="pijl">Dit herken ik</span>
-        </div>
-      </a>
-      <a class="klacht" href="/offerte?klacht=spanningsplooien">
-        <div class="beeld"><x-beeld src="klacht-spanningsplooien" sizes="(max-width:700px) calc(100vw - 48px), 320px" alt="Spanningsplooien in de folie van een kunststof kozijn"></div>
-        <div class="tekst">
-          <h3>Plooien of kreukels</h3>
-          <p>Spanningsplooien in de folie, meestal rond scharnieren en deurklinken.</p>
-          <span class="pijl">Dit herken ik</span>
-        </div>
-      </a>
-      <a class="klacht" href="/offerte?klacht=scheuren">
-        <div class="beeld"><x-beeld src="klacht-scheuren" sizes="(max-width:700px) calc(100vw - 48px), 320px" alt="Beschadiging in de folie van een kunststof kozijn"></div>
-        <div class="tekst">
-          <h3>Krassen of stootschade</h3>
-          <p>Een kras van een ladder, een barst, een hoek die eruit ligt.</p>
-          <span class="pijl">Dit herken ik</span>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
 
 
 <!-- Waarom iWrap: de specialist die niets anders doet. Wat ons onderscheidt, in de woorden

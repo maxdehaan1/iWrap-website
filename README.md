@@ -912,11 +912,16 @@ op Vercel verloren. **Zet de site dus pas live als de koppeling werkt.**
   het eruitziet, nooit over water of lekkage, en zonder datums. Een voorfoto moet echt schade laten
   zien: glad wit of helemaal geel is de tussenstap (oude folie of lijm er al af), niet gebruiken
   (Max, 26 november 2026). Altijd zonder EXIF opslaan (daar zit de GPS van het huis in).
-- **Voorbeelden op de homepage zijn links.** Elke foto in de strook "Zo ziet het eruit als we
-  klaar zijn" gaat naar dat voorbeeld op `/voorbeelden` (`#klein-raam`, `#groen`, ...). Bij
-  aanwijzen komt de foto omhoog en verschijnt "Voor en na"; op een telefoon staat er een
-  pijltje op (`home.css`, "Voorbeelden op de homepage"). Op `/voorbeelden` licht het voorbeeld
-  dan even op en gaat zijn schuif één keer heen en weer (`content.css`, `iwrap-site.js` 2).
+- **Voorbeelden en klachten op de homepage zijn één blok** (28 november 2026, Max: "op de homepagina
+  wil ik de voorbeelden ook met sliders. kies hiervoor de 3 beste voorbeelden ... en combineer het ook
+  meteen met het blok van [de klachten]. dat maakt alles iets compacter"). Direct onder de hero: drie
+  voor/na-schuiven naast elkaar, elk bij de klacht die je op de voorfoto ziet: groen (verweerd of
+  gebarsten), de witte dorpel van voren (folie laat los) en de opengescheurde hoek (je ziet er iets geels
+  onder). "Dit herken ik" eronder gaat naar `/offerte?klacht=...`, zodat de klacht in de aanvraag staat
+  (`offerte.js`, `KLACHTEN`); de andere drie klachten staan eronder als knopjes. Opmaak: `home.css`,
+  "Herken je dit?". De vier klusfoto's die naar `/voorbeelden` linkten en de zes klachtkaarten (met de
+  ring om de schade) zijn daarmee weg. Op `/voorbeelden` licht een voorbeeld nog steeds even op als je
+  er via `#naam` op komt (`content.css`, `iwrap-site.js` 2).
 - **Meer merkpagina's.** Eén regel in `MERKEN` per merk. Kandidaten: Rehau, Deceuninck,
   Aluplast, Salamander.
 - **Werkgebied uitbreiden.** In `REGIOS` in `build.py` staan alleen plaatsen waar je

@@ -91,40 +91,34 @@
   .hero-grid > .hero-fig.vergelijk-los{margin-bottom:26px;}
 }
 
-/* Klachtenraster ---------------------------------------------------------- */
-
-/* Bewust drie kolommen in plaats van auto-fit: met zes kaarten geeft auto-fit
-   op een breed scherm 4 + 2, en dan staat de onderste rij half leeg. */
-.klachten{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-@media (max-width:900px){ .klachten{grid-template-columns:repeat(2,1fr);} }
-@media (max-width:560px){
-  /* Op de telefoon twee naast elkaar, met foto en titel: zes klachten in één oogopslag
-     in plaats van een lange rij onder elkaar. */
-  .klachten{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
-  .klacht .beeld{aspect-ratio:1/1;}
-  .klacht .tekst{padding:12px 12px 14px;}
-  .klacht h3{font-size:1rem;line-height:1.3;}
-  .klacht p{display:none;}
-  .klacht .pijl{font-size:.94rem;}
+/* Herken je dit? Drie voorbeelden als voor/na-schuif, met de klacht die je op de voorfoto ziet eronder
+   (Max, 28 november 2026: de voorbeelden en de klachten in één blok). De link onder de schuif zet de
+   klacht in de aanvraag; de andere klachten staan eronder als knopjes. Op een telefoon onder elkaar. */
+.kv-raster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,30px);align-items:start;}
+@media (max-width:760px){ .kv-raster{grid-template-columns:minmax(0,1fr);gap:30px;} }
+.kv{margin:0;}
+.kv .vergelijk{border-radius:var(--radius);box-shadow:var(--shadow);}
+.kv .vergelijk .greep::after{width:40px;height:40px;}
+@media (min-width:761px) and (max-width:1100px){
+  .kv .vergelijk .label{top:10px;font-size:.82rem;padding:5px 10px;}
+  .kv .vergelijk .label-voor{left:10px;}
+  .kv .vergelijk .label-na{right:10px;}
 }
-.klacht{
-  background:var(--white);border:1px solid var(--rand-zacht);border-radius:var(--radius);
-  overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;
-  transition:transform var(--middel) var(--beweeg),box-shadow var(--middel) var(--beweeg),border-color var(--middel) var(--beweeg);
-}
-.klacht:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--mint);color:inherit;}
-.klacht .beeld{position:relative;aspect-ratio:3/2;overflow:hidden;background:#e9e7e2;}
-.klacht .beeld img{width:100%;height:100%;object-fit:cover;transition:transform .45s var(--beweeg);}
-.klacht:hover .beeld img{transform:scale(1.05);}
-.klacht .tekst{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1;}
-.klacht h3{margin:0 0 6px;font-size:1.18rem;}
-.klacht p{font-size:1rem;color:var(--sub);margin:0 0 16px;}
-.klacht .pijl{
-  margin-top:auto;font-family:var(--kop);font-size:.94rem;font-weight:600;color:var(--mint-ink);
-  display:inline-flex;align-items:center;gap:7px;
-}
-.klacht .pijl::after{content:"\2192";transition:transform var(--middel) var(--beweeg);}
-.klacht:hover .pijl::after{transform:translateX(4px);}
+.kv figcaption{margin-top:14px;}
+.kv figcaption a{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-decoration:none;color:inherit;}
+.kv-titel{font-family:var(--kop);font-size:1.12rem;font-weight:700;line-height:1.3;color:var(--ink);transition:color var(--kort) var(--beweeg);}
+.kv .pijl{font-family:var(--kop);font-size:.94rem;font-weight:600;color:var(--mint-ink);display:inline-flex;align-items:center;gap:7px;}
+.kv .pijl::after{content:"\2192";transition:transform var(--middel) var(--beweeg);}
+.kv figcaption a:hover .kv-titel,.kv figcaption a:focus-visible .kv-titel{color:var(--mint-ink);}
+.kv figcaption a:hover .pijl::after,.kv figcaption a:focus-visible .pijl::after{transform:translateX(4px);}
+.kv-voet{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;margin-top:clamp(28px,3.4vw,44px);}
+.kv-meer{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;}
+.kv-meer span{color:var(--sub);margin-right:6px;}
+.kv-meer a{display:inline-block;padding:8px 15px;border:1px solid var(--rand-zacht);border-radius:999px;background:var(--white);
+  color:var(--ink);font-size:.95rem;line-height:1.3;text-decoration:none;
+  transition:border-color var(--kort) var(--beweeg),color var(--kort) var(--beweeg);}
+.kv-meer a:hover,.kv-meer a:focus-visible{border-color:var(--mint);color:var(--mint-ink);}
+@media (max-width:760px){ .kv-voet{flex-direction:column;align-items:flex-start;} }
 
 /* Wel/niet ---------------------------------------------------------------- */
 
@@ -239,56 +233,13 @@
    gecentreerde kop (op /voor-kozijnbedrijven stonden ze gecentreerd onder een linkse kop). */
 .sectie-kop.midden ~ .merken{justify-content:center;}
 
-/* Voorbeelden op de homepage: vier klusfoto's met de kleur eronder (sinds 17 november;
-   de voor/na-schuif staat nu in de hero). Elke foto is een link naar dat voorbeeld op
-   /voorbeelden (26 november): bij aanwijzen komt de foto iets omhoog, zoomt hij zacht in en
-   schuift "Voor en na" erop. Zonder muis (telefoon, tablet) staat er altijd een pijltje op. */
-.strook-bijschrift{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;}
-.strook-bijschrift figure{margin:0;}
-.strook-bijschrift img{aspect-ratio:4/3;}
-.strook-bijschrift figcaption{margin-top:9px;font-size:.97rem;color:var(--sub);line-height:1.35;transition:color var(--kort) var(--beweeg);}
-@media (max-width:900px){ .strook-bijschrift{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;} }
-.vb-tegel{display:block;color:inherit;text-decoration:none;border-radius:16px;-webkit-tap-highlight-color:transparent;}
-.vb-tegel:hover,.vb-tegel:focus-visible{color:inherit;}
-.vb-tegel:focus-visible{outline:3px solid var(--mint-ink);outline-offset:4px;}
-.vb-beeld{position:relative;display:block;border-radius:16px;overflow:hidden;isolation:isolate;
-  transition:transform var(--middel) var(--beweeg),box-shadow var(--middel) var(--beweeg);}
-.strook-bijschrift .vb-beeld img{display:block;border-radius:0;transition:transform .6s var(--beweeg);}
-.vb-hint{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:7px;
-  padding:9px 13px 9px 15px;border-radius:999px;background:rgba(255,255,255,.95);color:var(--ink);
-  font:600 .9rem/1 var(--kop);box-shadow:0 8px 20px -10px rgba(34,38,42,.5);
-  opacity:0;transform:translateY(10px);transition:opacity var(--kort) var(--beweeg),transform var(--middel) var(--beweeg);}
-.vb-hint svg{flex:none;color:var(--mint-ink);transition:transform var(--middel) var(--beweeg);}
-.vb-tegel:hover .vb-beeld,.vb-tegel:focus-visible .vb-beeld{transform:translateY(-5px);box-shadow:var(--shadow-lg);}
-.vb-tegel:hover .vb-beeld img,.vb-tegel:focus-visible .vb-beeld img{transform:scale(1.05);}
-.vb-tegel:hover .vb-hint,.vb-tegel:focus-visible .vb-hint{opacity:1;transform:none;}
-.vb-tegel:hover .vb-hint svg,.vb-tegel:focus-visible .vb-hint svg{transform:translateX(3px);}
-.vb-tegel:hover figcaption,.vb-tegel:focus-visible figcaption{color:var(--ink);}
-.vb-tegel:active .vb-beeld{transform:translateY(-2px);}
-@media (max-width:560px){ .vb-beeld{border-radius:10px;} }
-/* Zonder muis: een rond pijltje rechtsonder, zonder tekst, zodat je ziet dat je kunt tikken. */
-@media (hover:none){
-  .vb-hint{opacity:1;transform:none;left:auto;right:9px;bottom:9px;width:34px;height:34px;padding:0;justify-content:center;}
-  .vb-hint-tekst{display:none;}
-}
-@media (prefers-reduced-motion:reduce){
-  .vb-beeld,.strook-bijschrift .vb-beeld img,.vb-hint,.vb-hint svg{transition:opacity var(--kort) linear,box-shadow var(--kort) linear;}
-  .vb-tegel:hover .vb-beeld,.vb-tegel:focus-visible .vb-beeld,.vb-tegel:hover .vb-beeld img,.vb-tegel:focus-visible .vb-beeld img,
-  .vb-tegel:hover .vb-hint svg,.vb-tegel:focus-visible .vb-hint svg,.vb-hint{transform:none;}
-}
-
 /* 25 jaar zon bij "Waarom herstellen werkt": in het midden, niet breder dan een foto. */
 .kozijn-3d.zon-midden{max-width:600px;margin:0 auto clamp(34px,4.5vw,56px);}
 /* Het bijschrift staat in het midden, net als de kop en de animatie erboven. */
 .kozijn-3d.zon-midden figcaption{text-align:center;}
 
-/* De korte linktekst onder een kaart ("Dit herken ik ->") niet over twee regels: op een smalle
-   telefoon iets kleiner, zodat hij in de kaart past. */
+/* De korte linktekst onder een voorbeeld ("Dit herken ik ->") niet over twee regels. */
 .pijl{white-space:nowrap;}
-@media (max-width:420px){
-  .klacht h3{font-size:1.02rem;}
-  .klacht .pijl{font-size:.94rem;}
-}
 
 /* Waarom iWrap op een telefoon: de acht redenen als rustige lijst in plaats van acht
    losse kaarten onder elkaar (scheelt bijna een meter scrollen). */
@@ -319,4 +270,3 @@
    steken (dat gaf een pagina die zijwaarts schuift). */
 @media (max-width:700px){ .hero-fig::before{left:-4%;right:-4%;} }
 section:has(> .wrap > .hero-fig){overflow-x:clip;}
-@media (max-width:360px){ .klacht h3{font-size:.95rem;hyphenate-limit-chars:8 4 3;} }

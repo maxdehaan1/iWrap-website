@@ -250,65 +250,6 @@
     }
   })();
 
-  /* 5. Klachten: een ring om de schade (homepage) ---------------------------- */
-  /* Wijs een klachtkaart aan (of tab ernaartoe) en er verschijnt een ring om de
-     plek op de foto waar de schade zit: dezelfde ring als in de werkwijzefilm,
-     wit met terracotta. Zo zie je meteen wat er met "verweerd" of "lijmlaag"
-     bedoeld wordt. Op een telefoon, waar je niet kunt aanwijzen, verschijnt de
-     ring één keer zodra de kaart goed in beeld is.
-     Waar de schade zit staat hieronder per klacht: x en y als deel van de foto,
-     r als deel van de breedte. Een nieuwe foto? Zet dan data-ring="x y r" op de
-     kaart, bijvoorbeeld data-ring="0.5 0.4 0.1". */
-  (function () {
-    var kaarten = $$(".klachten .klacht");
-    if (!kaarten.length) return;
-    var PLEK = {
-      "verweerd": [0.33, 0.29, 0.15], "laat-los": [0.52, 0.47, 0.1], "blaasjes": [0.63, 0.38, 0.13],
-      "lijmlaag": [0.46, 0.62, 0.15], "spanningsplooien": [0.56, 0.56, 0.11], "scheuren": [0.4, 0.61, 0.12]
-    };
-    var kanWijzen = !!(window.matchMedia && window.matchMedia("(hover: hover)").matches);
-    kaarten.forEach(function (k) {
-      var beeld = k.querySelector(".beeld"), img = beeld && beeld.querySelector("img");
-      if (!img) return;
-      var eigen = (k.getAttribute("data-ring") || "").split(/[\s,]+/).map(Number).filter(function (n) { return !isNaN(n); });
-      var m = /klacht=([a-z-]+)/.exec(k.getAttribute("href") || "");
-      var plek = eigen.length === 3 ? eigen : (m && PLEK[m[1]]);
-      if (!plek) return;
-      var svg = maak("svg", { "class": "klacht-ring", "aria-hidden": "true", focusable: "false" });
-      var wit = maak("circle", { fill: "none", stroke: "#fff", "stroke-width": 7 }, svg);
-      var rood = maak("circle", { fill: "none", stroke: "#a8523a", "stroke-width": 3.5 }, svg);
-      beeld.appendChild(svg);
-      var stop = null, r0 = 0;
-      // zoom: de foto vergroot bij aanwijzen 5% vanuit het midden (home.css), de ring gaat mee
-      function meet(zoom) {
-        var W = beeld.clientWidth, H = beeld.clientHeight;
-        var nw = img.naturalWidth || W, nh = img.naturalHeight || H;
-        var s = Math.max(W / nw, H / nh), ox = (W - nw * s) / 2, oy = (H - nh * s) / 2;
-        var cx = W / 2 + (ox + plek[0] * nw * s - W / 2) * zoom, cy = H / 2 + (oy + plek[1] * nh * s - H / 2) * zoom;
-        r0 = plek[2] * nw * s * zoom;
-        svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-        [wit, rood].forEach(function (c) { c.setAttribute("cx", r2(cx)); c.setAttribute("cy", r2(cy)); });
-      }
-      function straal(r) { var v = r2(Math.max(0, r)); wit.setAttribute("r", v); rood.setAttribute("r", v); }
-      function toon(zoom) {
-        meet(zoom);
-        if (stop) stop();
-        svg.classList.add("aan");
-        if (RUSTIG) { straal(r0); return; }
-        stop = speel(0.45, function (t) { straal(r0 * E.druk(fase(t, 0, 0.45))); });
-      }
-      function verberg() { if (stop) stop(); svg.classList.remove("aan"); }
-      straal(0);
-      k.iwrapSpeel = function () { toon(1); };
-      if (kanWijzen) {
-        k.addEventListener("pointerenter", function () { toon(1.05); });
-        k.addEventListener("pointerleave", verberg);
-        k.addEventListener("focus", function () { toon(1); });
-        k.addEventListener("blur", verberg);
-      } else bijBeeld(k, function () {}, function () { toon(1); }, 0.7);
-    });
-  })();
-
   /* 6. Dakkapel: zo komen we erbij (/dakkapel-kozijnen) --------------------- */
   /* De tekening onder "Hoe we erbij komen" speelt na wat het lijstje eronder
      zegt, in de volgorde waarin het echt gaat: de ladder gaat tegen de goot (2),

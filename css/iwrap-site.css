@@ -33,10 +33,6 @@
 .bd-cirkel circle{fill:var(--mint);}
 .bd-haak{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:0;}
 
-/* 5. Klachten: de ring om de schade op de foto */
-.klacht .beeld .klacht-ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity var(--kort) var(--beweeg);}
-.klacht .beeld .klacht-ring.aan{opacity:1;}
-
 /* 6. Dakkapel: het nummer in de tekening en de regel in het lijstje lichten samen op */
 figure[data-dakkapel] + .vinklijst li{border-radius:10px;transition:background-color var(--middel) var(--beweeg),box-shadow var(--middel) var(--beweeg);}
 figure[data-dakkapel] + .vinklijst li.dk-nu{background:var(--mint-wash);box-shadow:0 0 0 8px var(--mint-wash);}
