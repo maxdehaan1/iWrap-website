@@ -11,15 +11,14 @@
   "preload": {
     "src": "/images/voor-gebarsten-dorpel-1000.webp",
     "srcset": "/images/voor-gebarsten-dorpel-640.webp 640w, /images/voor-gebarsten-dorpel-1000.webp 1000w",
-    "sizes": "(max-width:760px) calc(100vw - 48px), 480px"
+    "sizes": "(max-width:760px) calc(100vw - 48px), 380px"
   }
 } -->
 
 <!-- Max, 28 november 2026: "haal nu alle overbodige teksten rondom de voorbeelden weg. het spreekt
      voor zich wat er aan de hand is." Daarom alleen de schuiven, met per foto een kort bijschrift
-     (welk deel, welke kleur), in rijen van drie ("doe de voorbeelden in rijen van 3 naast elkaar").
-     De bovenste rij is vierkant (de hoofdfoto, vierkant uitgesneden, en de twee hoeken), de twee rijen
-     daaronder 4:3, zodat elke rij even hoog is. Hoe we werken staat op /werkwijze. -->
+     (welk deel, welke kleur), in rijen van drie ("doe de voorbeelden in rijen van 3 naast elkaar"),
+     allemaal 4:3 ("maak ze niet vierkant"). Hoe we werken staat op /werkwijze. -->
 
 <section class="pagina-hero breed">
   <div class="wrap">
@@ -37,9 +36,9 @@
   <div class="wrap">
     <div class="vb-galerij">
       <figure class="vb-item verschijn" id="uitgelicht">
-        <div class="vergelijk vierkant" style="--pos:48%">
-          <x-beeld src="voor-gebarsten-dorpel" eager sizes="(max-width:760px) calc(100vw - 48px), 480px" alt="Onderdorpel waarvan de folie is verweerd en opengebarsten">
-          <div class="na"><x-beeld src="na-gebarsten-dorpel-hersteld" eager sizes="(max-width:760px) calc(100vw - 48px), 480px" alt="Dezelfde onderdorpel met nieuwe Renolit houtnerffolie"></div>
+        <div class="vergelijk" style="--pos:48%">
+          <x-beeld src="voor-gebarsten-dorpel" eager sizes="(max-width:760px) calc(100vw - 48px), 380px" alt="Onderdorpel waarvan de folie is verweerd en opengebarsten">
+          <div class="na"><x-beeld src="na-gebarsten-dorpel-hersteld" eager sizes="(max-width:760px) calc(100vw - 48px), 380px" alt="Dezelfde onderdorpel met nieuwe Renolit houtnerffolie"></div>
           <span class="label label-voor">Voor</span><span class="label label-na">Na</span>
           <div class="greep" aria-hidden="true"></div>
           <label class="sr-only" for="r1">Schuif om voor en na te vergelijken</label>
@@ -48,11 +47,11 @@
         <figcaption>Onderdorpel</figcaption>
       </figure>
       <figure class="vb-item verschijn" id="kozijnhoek">
-        {{schuif:hoek-v3|(max-width:760px) calc(100vw - 48px), 380px|Kozijnhoek voor het herstel: de folie is opengescheurd en de gele lijmlaag is zichtbaar|Dezelfde kozijnhoek na het herstel: strak en egaal, zonder naad|76}}
+        {{schuif:hoek-v4|(max-width:760px) calc(100vw - 48px), 380px|Kozijnhoek voor het herstel: de folie is opengescheurd en de gele lijmlaag is zichtbaar|Dezelfde kozijnhoek na het herstel: strak en egaal, zonder naad|76}}
         <figcaption>Kozijnhoek</figcaption>
       </figure>
       <figure class="vb-item verschijn" id="hoek-bij-de-muur">
-        {{schuif:muurhoek-v2|(max-width:760px) calc(100vw - 48px), 380px|Hoek van een kozijn tegen de muur voor het herstel: de folie op de stijl en de onderdorpel is gebarsten en in het verstek losgescheurd|Dezelfde hoek na het herstel: de nieuwe folie loopt strak door het verstek|60}}
+        {{schuif:muurhoek-v3|(max-width:760px) calc(100vw - 48px), 380px|Hoek van een kozijn tegen de muur voor het herstel: de folie op de stijl en de onderdorpel is gebarsten en in het verstek losgescheurd|Dezelfde hoek na het herstel: de nieuwe folie loopt strak door het verstek|60}}
         <figcaption>Hoek tegen de muur</figcaption>
       </figure>
       <figure class="vb-item verschijn" id="klein-raam">

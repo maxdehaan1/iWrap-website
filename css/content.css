@@ -168,8 +168,7 @@ html:not(.js) .video-zin{display:none;}
 
 /* Voorbeelden op /voorbeelden: alleen de schuiven, met per foto een kort bijschrift (Max, 28 november
    2026: "het spreekt voor zich wat er aan de hand is"), in rijen van drie ("doe de voorbeelden in rijen
-   van 3 naast elkaar"). De bovenste rij is vierkant (de hoofdfoto vierkant uitgesneden en de twee
-   hoeken), de rijen daaronder 4:3, zodat elke rij even hoog is. Op een telefoon onder elkaar. */
+   van 3 naast elkaar"), allemaal 4:3 ("maak ze niet vierkant"). Op een telefoon onder elkaar. */
 .vb-pagina{padding-top:clamp(8px,2vw,24px);}
 .vb-galerij{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,3.4vw,48px) clamp(18px,2.2vw,30px);align-items:start;}
 @media (max-width:760px){ .vb-galerij{grid-template-columns:minmax(0,1fr);gap:36px;} }
@@ -184,11 +183,6 @@ html:not(.js) .video-zin{display:none;}
   .vb-item .vergelijk .label-voor{left:10px;}
   .vb-item .vergelijk .label-na{right:10px;}
 }
-/* Een foto van 4:3 vierkant tonen: voor en na op precies dezelfde manier uitgesneden, dus de schuif
-   blijft kloppen (alleen de hoofdfoto; het bestand blijft hetzelfde, de hero op de homepage ook). */
-.vergelijk.vierkant{aspect-ratio:1/1;}
-.vergelijk.vierkant picture{display:block;height:100%;}
-.vergelijk.vierkant img{height:100%;object-fit:cover;}
 /* Kom je via een foto op de homepage op een voorbeeld (/voorbeelden#groen), dan licht de foto even
    op in het mint, en gaat de schuif één keer heen en weer (iwrap-site.js, onderdeel 2). */
 @media (prefers-reduced-motion:no-preference){

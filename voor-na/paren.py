@@ -150,8 +150,9 @@ HOEK = [
 # óf punten (voor, na) als fracties van de hele foto's voor één perspectief, met "fijn": daarna nog
 # bijstellen op de randen. "gok": het vak in de voorfoto als begin, als er geen punten zijn. "nadruk":
 # deel van het vak dat bij het bijstellen het zwaarst telt. "grof": eerst grof zoeken. "uit": de maat
-# van het uitvoerbeeld (standaard 1600x1200; de twee grote hoeken zijn vierkant, zodat je meer van het
-# kozijn ziet: Max, 28 november 2026, "kunnen deze wat verder uitgezoomd?").
+# van het uitvoerbeeld (standaard 1600x1200). Alle paren zijn 4:3: de twee hoeken stonden even
+# vierkant (Max: "kunnen deze wat verder uitgezoomd?"), maar Max wil ze niet vierkant ("maak ze niet
+# vierkant", 28 november 2026); ze zijn nu zo breed als de voorfoto toelaat.
 # De hero (voor-gebarsten-dorpel en na-gebarsten-dorpel-hersteld) staat hier bewust niet in: Max wil die
 # foto houden zoals hij is (26 november 2026).
 PAREN = {
@@ -166,17 +167,15 @@ PAREN = {
                                   punten=[((.306, .595), (.3805, .4946)), ((.529, .598), (.644, .495)),
                                           ((.4205, .6795), (.5207, .5855)), ((.4205, .822), (.5207, .7497)),
                                           ((.306, .822), (.3805, .7525))]),
-    # De voorfoto is van dichtbij genomen; breder dan 80% van de nafoto dekt hij niet. Vierkant laat de
-    # onderdorpel en de tegels erbij zien.
-    "project-muurhoek-v2": dict(voor="IMG_7145_2", na="IMG_7156_2", vak=("b", .01, .30, .80, 1.0), uit=(1600, 1600),
-                                lijnen=MUUR),
+    # De voorfoto is van dichtbij genomen; breder dan 80% van de nafoto dekt hij niet. Het vak zit zo
+    # laag dat de onderdorpel en een stukje tegels erbij staan.
+    "project-muurhoek-v3": dict(voor="IMG_7145_2", na="IMG_7156_2", vak=("b", .01, .36, .80), lijnen=MUUR),
     "project-dorpel-v2": dict(voor="IMG_6485", na="IMG_6496", vak=("heel",), gok=("heel",), fijn=True,
                               nadruk=[(.12, .70), (.42, .40), (1, .55), (1, .98), (.5, .85), (.12, .73)]),
     "project-dorpel-wit-v2": dict(voor="DSC05993", na="DSC06101", vak=("b", .30, .135, .586), lijnen=WIT),
     # De opengescheurde hoek, uit de originelen (5 maart 2026, 07:54 en 13:12; tot 28 november stond hier
     # een uitsnede van de vorige site).
-    "project-hoek-v3": dict(voor="IMG_6534", na="IMG_6539", vak=("b", .07, .24, .78, 1.0), uit=(1600, 1600),
-                            lijnen=HOEK),
+    "project-hoek-v4": dict(voor="IMG_6534", na="IMG_6539", vak=("b", .07, .245, .78), lijnen=HOEK),
 }
 
 

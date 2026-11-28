@@ -888,17 +888,17 @@ op Vercel verloren. **Zet de site dus pas live als de koppeling werkt.**
   Op de site: `{{schuif:naam|sizes|alt voor|alt na|positie}}` met `images/project-<naam>-voor` en
   `-na`; de positie zet de schuif zo dat de schade bij het openen te zien is. Een paar dat al online
   staat krijgt bij een nieuwe versie een nieuwe naam (`-v2`, `-v3`), want `images/` staat een jaar in
-  de cache. De twee grote hoeken zijn vierkant (1600x1600), zodat je meer van het kozijn ziet (Max:
-  "kunnen deze wat verder uitgezoomd?"); de schuif neemt de maat van de foto over. **De hero blijft de schuine dorpel met het opgekrulde stuk
+  de cache. De twee hoeken zijn zo breed in beeld als de voorfoto toelaat (Max: "kunnen deze wat verder
+  uitgezoomd?"), maar wel 4:3: vierkant wilde hij niet ("maak ze niet vierkant"). De schuif neemt de
+  maat van de foto over. **De hero blijft de schuine dorpel met het opgekrulde stuk
   folie** (`voor-gebarsten-dorpel`, ook bovenaan `/voorbeelden`): Max vindt die foto veel beter dan
   een frontale die preciezer over elkaar viel (26 november 2026). Niet vervangen zonder te vragen.
 - **De paren op `/voorbeelden`.** Sinds 28 november 2026 alleen de schuiven, met per foto een kort
   bijschrift (welk deel, welke kleur); geen uitleg erbij (Max: "het spreekt voor zich wat er aan de
   hand is"), geen De Wissel (die staat nog wel op de VvE-pagina) en geen werkstappen (die staan op
   `/werkwijze`), en geen "Meer opgeleverd werk". In rijen van drie (Max: "doe de voorbeelden in
-  rijen van 3 naast elkaar"; `content.css`, "Voorbeelden op /voorbeelden"): bovenaan een vierkante rij
-  (de hero-foto, alleen hier vierkant uitgesneden met `.vergelijk.vierkant`, en de twee vierkante
-  hoeken: opengescheurd en tegen de muur), daaronder twee rijen van 4:3: een klein raam, groen
+  rijen van 3 naast elkaar"; `content.css`, "Voorbeelden op /voorbeelden"), allemaal 4:3 (Max: "maak ze
+  niet vierkant"): de hero-foto, de opengescheurde hoek, de hoek tegen de muur, een klein raam, groen
   (RAL 6009), antracietgrijs
   (RAL 7016), een witte verbinding, een crème onderdorpel en een witte onderdorpel van voren
   (Sony-foto's DSC05993 en DSC06101: op beide zie je de afstandhouder in het glas, dus van dezelfde
