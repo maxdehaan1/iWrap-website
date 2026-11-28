@@ -167,16 +167,28 @@ html:not(.js) .video-zin{display:none;}
 .illustratie figcaption b.niet{background:#e8e5df;color:#646b73;}
 
 /* Voorbeelden op /voorbeelden: alleen de schuiven, met per foto een kort bijschrift (Max, 28 november
-   2026: "het spreekt voor zich wat er aan de hand is"). Eén grote bovenaan, daaronder twee kolommen:
-   eerst de twee vierkante hoeken, dan de zes van 4:3, zodat elke rij even hoog is. */
+   2026: "het spreekt voor zich wat er aan de hand is"), in rijen van drie ("doe de voorbeelden in rijen
+   van 3 naast elkaar"). De bovenste rij is vierkant (de hoofdfoto vierkant uitgesneden en de twee
+   hoeken), de rijen daaronder 4:3, zodat elke rij even hoog is. Op een telefoon onder elkaar. */
 .vb-pagina{padding-top:clamp(8px,2vw,24px);}
+.vb-galerij{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,3.4vw,48px) clamp(18px,2.2vw,30px);align-items:start;}
+@media (max-width:760px){ .vb-galerij{grid-template-columns:minmax(0,1fr);gap:36px;} }
 .vb-item{margin:0;scroll-margin-top:90px;}
 .vb-item .vergelijk{border-radius:var(--radius);box-shadow:var(--shadow);}
-.vb-item .vergelijk .greep::after{width:42px;height:42px;}
-.vb-item figcaption{margin-top:12px;font-family:var(--kop);font-size:1rem;font-weight:600;color:var(--mint-ink);}
-.vb-voorop{max-width:760px;margin:0 auto clamp(44px,5vw,72px);}
-.vb-galerij{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,56px) clamp(24px,3vw,40px);align-items:start;}
-@media (max-width:700px){ .vb-galerij{grid-template-columns:minmax(0,1fr);} }
+.vb-item .vergelijk .greep::after{width:40px;height:40px;}
+.vb-item figcaption{margin-top:11px;font-family:var(--kop);font-size:.98rem;font-weight:600;color:var(--mint-ink);}
+/* In drie smalle kolommen (tablet, kleine laptop) de etiketten Voor/Na iets kleiner, zodat ze de foto
+   niet dichtzetten. */
+@media (min-width:761px) and (max-width:1100px){
+  .vb-item .vergelijk .label{top:10px;font-size:.82rem;padding:5px 10px;}
+  .vb-item .vergelijk .label-voor{left:10px;}
+  .vb-item .vergelijk .label-na{right:10px;}
+}
+/* Een foto van 4:3 vierkant tonen: voor en na op precies dezelfde manier uitgesneden, dus de schuif
+   blijft kloppen (alleen de hoofdfoto; het bestand blijft hetzelfde, de hero op de homepage ook). */
+.vergelijk.vierkant{aspect-ratio:1/1;}
+.vergelijk.vierkant picture{display:block;height:100%;}
+.vergelijk.vierkant img{height:100%;object-fit:cover;}
 /* Kom je via een foto op de homepage op een voorbeeld (/voorbeelden#groen), dan licht de foto even
    op in het mint, en gaat de schuif één keer heen en weer (iwrap-site.js, onderdeel 2). */
 @media (prefers-reduced-motion:no-preference){
@@ -187,9 +199,6 @@ html:not(.js) .video-zin{display:none;}
   30%{box-shadow:0 0 0 7px rgba(163,205,194,.95),var(--shadow);}
   100%{box-shadow:0 0 0 0 rgba(163,205,194,0),var(--shadow);}
 }
-.vb-kop{margin-bottom:clamp(18px,2.4vw,28px);}
-.vb-strook{grid-template-columns:repeat(4,minmax(0,1fr));}
-@media (max-width:700px){ .vb-strook{grid-template-columns:repeat(2,minmax(0,1fr));} }
 .vve-voorbeeld{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;margin:30px 0 0;padding:16px;background:var(--white);border:1px solid var(--rand-zacht);border-radius:var(--radius);}
 .vve-voorbeeld img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;}
 .vve-voorbeeld figcaption{font-size:1rem;color:var(--ink-soft);}

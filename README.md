@@ -895,9 +895,11 @@ op Vercel verloren. **Zet de site dus pas live als de koppeling werkt.**
 - **De paren op `/voorbeelden`.** Sinds 28 november 2026 alleen de schuiven, met per foto een kort
   bijschrift (welk deel, welke kleur); geen uitleg erbij (Max: "het spreekt voor zich wat er aan de
   hand is"), geen De Wissel (die staat nog wel op de VvE-pagina) en geen werkstappen (die staan op
-  `/werkwijze`). Bovenaan groot dezelfde foto als de hero, daaronder twee kolommen (`content.css`,
-  "Voorbeelden op /voorbeelden"): de twee vierkante hoeken (opengescheurd, tegen de muur) en dan zes
-  van 4:3: een klein raam, groen (RAL 6009), antracietgrijs
+  `/werkwijze`), en geen "Meer opgeleverd werk". In rijen van drie (Max: "doe de voorbeelden in
+  rijen van 3 naast elkaar"; `content.css`, "Voorbeelden op /voorbeelden"): bovenaan een vierkante rij
+  (de hero-foto, alleen hier vierkant uitgesneden met `.vergelijk.vierkant`, en de twee vierkante
+  hoeken: opengescheurd en tegen de muur), daaronder twee rijen van 4:3: een klein raam, groen
+  (RAL 6009), antracietgrijs
   (RAL 7016), een witte verbinding, een crème onderdorpel en een witte onderdorpel van voren
   (Sony-foto's DSC05993 en DSC06101: op beide zie je de afstandhouder in het glas, dus van dezelfde
   hoogte genomen). De opengescheurde hoek komt uit de originelen in "voor na kozijn 2" (5 maart
