@@ -26,12 +26,6 @@
 
 .tekst{max-width:none;min-width:0;}
 .tekst-kolom{max-width:36em;}
-/* De grote voor/na-foto bovenaan /voorbeelden staat op de linkerrand van de paginakop, met de uitleg
-   ernaast: verticaal in het midden en iets groter (uitlijning 18 november, compositie 19 november). */
-.uitgelicht{margin:0;}
-.uitgelicht-raster{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;}
-.uitgelicht-tekst{font-size:clamp(1.06rem,1rem + .3vw,1.18rem);line-height:1.6;color:var(--ink-soft);}
-@media (max-width:900px){ .uitgelicht-raster{grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,32px);} }
 .tekst h2{margin-top:2em;}
 .tekst h2:first-child{margin-top:0;}
 .tekst h3{margin-top:1.7em;}
@@ -172,51 +166,30 @@ html:not(.js) .video-zin{display:none;}
 .illustratie figcaption b.wel{background:var(--mint);color:var(--ink);}
 .illustratie figcaption b.niet{background:#e8e5df;color:#646b73;}
 
-/* Projecten op /voorbeelden ------------------------------------------------ */
-.project-groot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,3.4vw,52px);align-items:center;margin-bottom:clamp(44px,5vw,72px);scroll-margin-top:90px;}
-.project-hoofd{margin:0;}
-.project-hoofd img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);}
-.project-duim{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px;}
-.project-duim figure{margin:0;position:relative;}
-.project-duim img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;}
-@media (max-width:560px){ .project-duim{grid-template-columns:repeat(2,minmax(0,1fr));} }
-.project-tekst h3,.project h3{margin-bottom:.4em;}
-.project-groot .plaats,.project .plaats{font-family:var(--kop);font-size:1rem;font-weight:600;color:var(--mint-ink);margin:0 0 8px;}
-.project-tekst p,.project p{color:var(--ink-soft);font-size:1.02rem;}
-.project-tekst dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:.98rem;margin:18px 0;}
-.project-tekst dt{color:var(--sub);}
-.project-tekst dd{margin:0;font-weight:500;}
-.project-meer a{font-weight:600;color:var(--mint-ink);}
-.projecten-paar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,48px);}
-.project{scroll-margin-top:90px;}
+/* Voorbeelden op /voorbeelden: alleen de schuiven, met per foto een kort bijschrift (Max, 28 november
+   2026: "het spreekt voor zich wat er aan de hand is"). Eén grote bovenaan, daaronder twee kolommen:
+   eerst de twee vierkante hoeken, dan de zes van 4:3, zodat elke rij even hoog is. */
+.vb-pagina{padding-top:clamp(8px,2vw,24px);}
+.vb-item{margin:0;scroll-margin-top:90px;}
+.vb-item .vergelijk{border-radius:var(--radius);box-shadow:var(--shadow);}
+.vb-item .vergelijk .greep::after{width:42px;height:42px;}
+.vb-item figcaption{margin-top:12px;font-family:var(--kop);font-size:1rem;font-weight:600;color:var(--mint-ink);}
+.vb-voorop{max-width:760px;margin:0 auto clamp(44px,5vw,72px);}
+.vb-galerij{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,56px) clamp(24px,3vw,40px);align-items:start;}
+@media (max-width:700px){ .vb-galerij{grid-template-columns:minmax(0,1fr);} }
 /* Kom je via een foto op de homepage op een voorbeeld (/voorbeelden#groen), dan licht de foto even
    op in het mint, en gaat de schuif één keer heen en weer (iwrap-site.js, onderdeel 2). */
 @media (prefers-reduced-motion:no-preference){
-  .project:target .vergelijk,.project-groot:target .vergelijk{animation:vb-licht 1.9s var(--beweeg) .35s 1;}
+  .vb-item:target .vergelijk{animation:vb-licht 1.9s var(--beweeg) .35s 1;}
 }
 @keyframes vb-licht{
   0%{box-shadow:0 0 0 0 rgba(163,205,194,0),var(--shadow);}
   30%{box-shadow:0 0 0 7px rgba(163,205,194,.95),var(--shadow);}
   100%{box-shadow:0 0 0 0 rgba(163,205,194,0),var(--shadow);}
 }
-.projecten-paar{row-gap:clamp(36px,4vw,56px);}
-/* Een voor/na-schuif in een kaart: de foto boven, de tekst eronder. */
-.project .vergelijk{border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:20px;}
-.project-groot .vergelijk{border-radius:var(--radius);box-shadow:var(--shadow);}
-.project .vergelijk .greep::after,.project-groot .vergelijk .greep::after{width:42px;height:42px;}
-.etiket{position:absolute;left:8px;top:8px;font-family:var(--kop);font-size:.94rem;font-weight:700;letter-spacing:.01em;padding:4px 10px;border-radius:999px;}
-.etiket.voor{background:var(--rust);color:#fff;}
-.etiket.na{background:var(--mint);color:var(--ink);}
-/* Bij "omgekeerd" staat de tekst links en de foto rechts, maar alleen op een
-   breed scherm: op een telefoon altijd de foto boven de tekst. */
-@media (min-width:901px){
-  .project-groot.omgekeerd{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);}
-  .project-groot.omgekeerd .project-tekst{order:-1;}
-}
-@media (max-width:900px){
-  .project-groot{grid-template-columns:1fr;}
-  .projecten-paar{grid-template-columns:1fr;}
-}
+.vb-kop{margin-bottom:clamp(18px,2.4vw,28px);}
+.vb-strook{grid-template-columns:repeat(4,minmax(0,1fr));}
+@media (max-width:700px){ .vb-strook{grid-template-columns:repeat(2,minmax(0,1fr));} }
 .vve-voorbeeld{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;margin:30px 0 0;padding:16px;background:var(--white);border:1px solid var(--rand-zacht);border-radius:var(--radius);}
 .vve-voorbeeld img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;}
 .vve-voorbeeld figcaption{font-size:1rem;color:var(--ink-soft);}

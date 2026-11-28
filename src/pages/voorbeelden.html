@@ -1,6 +1,6 @@
 <!-- {
   "title": "Voorbeelden van ons werk | iWrap",
-  "description": "Foto's van klussen die we gedaan hebben, zodat je weet wat je kunt verwachten: hoe het eruitzag, wat we deden en hoe het is opgeleverd.",
+  "description": "Voor- en nafoto's van kunststof kozijnen die we met nieuwe Renolit houtnerffolie hebben hersteld. Eigen werk, geen fabrikantenfoto's.",
   "ogtitle": "Voorbeelden van ons werk",
   "bodyclass": "tekstpagina",
   "css": ["content", "home", "iwrap-site"],
@@ -11,9 +11,13 @@
   "preload": {
     "src": "/images/voor-gebarsten-dorpel-1000.webp",
     "srcset": "/images/voor-gebarsten-dorpel-640.webp 640w, /images/voor-gebarsten-dorpel-1000.webp 1000w",
-    "sizes": "(max-width:900px) calc(100vw - 48px), 640px"
+    "sizes": "(max-width:900px) calc(100vw - 48px), 760px"
   }
 } -->
+
+<!-- Max, 28 november 2026: "haal nu alle overbodige teksten rondom de voorbeelden weg. het spreekt
+     voor zich wat er aan de hand is." Daarom alleen de schuiven, met per foto een kort bijschrift
+     (welk deel, welke kleur). De Wissel staat hier niet meer (Max); hoe we werken staat op /werkwijze. -->
 
 <section class="pagina-hero breed">
   <div class="wrap">
@@ -22,200 +26,74 @@
     </nav>
     <p class="opschrift">Voorbeelden</p>
     <h1>Zo ziet het eruit als we klaar zijn</h1>
-    <p class="lede">Geen renders, geen fabrikantenfoto's en niets van internet. Dit is
-    werk van onszelf — zodat je weet wat je kunt verwachten voordat je iets aanvraagt.</p>
+    <p class="lede">Eigen werk, voor en na. Sleep over een foto om het verschil te zien.</p>
     {{reviewbadge}}
   </div>
 </section>
 
-<section>
+<section class="vb-pagina" id="projecten">
   <div class="wrap">
-    <!-- De grote voor/na-foto met de uitleg ernaast: eerst stond de foto links met de rechterhelft
-         leeg, en de uitleg eronder (compositieronde, 19 november). -->
-    <div class="uitgelicht-raster">
-    <figure class="hero-fig verschijn uitgelicht">
+    <figure class="vb-item vb-voorop verschijn" id="uitgelicht">
       <div class="vergelijk" style="--pos:48%">
-        <x-beeld src="voor-gebarsten-dorpel" eager sizes="(max-width:900px) calc(100vw - 48px), 640px" alt="Onderdorpel waarvan de folie is verweerd en opengebarsten">
-        <div class="na"><x-beeld src="na-gebarsten-dorpel-hersteld" eager sizes="(max-width:900px) calc(100vw - 48px), 640px" alt="Dezelfde onderdorpel met nieuwe Renolit houtnerffolie"></div>
+        <x-beeld src="voor-gebarsten-dorpel" eager sizes="(max-width:900px) calc(100vw - 48px), 760px" alt="Onderdorpel waarvan de folie is verweerd en opengebarsten">
+        <div class="na"><x-beeld src="na-gebarsten-dorpel-hersteld" eager sizes="(max-width:900px) calc(100vw - 48px), 760px" alt="Dezelfde onderdorpel met nieuwe Renolit houtnerffolie"></div>
         <span class="label label-voor">Voor</span><span class="label label-na">Na</span>
         <div class="greep" aria-hidden="true"></div>
         <label class="sr-only" for="r1">Schuif om voor en na te vergelijken</label>
         <input id="r1" type="range" min="0" max="100" value="48" step="1">
       </div>
-      <figcaption>Twintig jaar zon op één onderdorpel. Sleep de schuif.</figcaption>
+      <figcaption>Onderdorpel</figcaption>
     </figure>
 
-    <div class="tekst-kolom verschijn uitgelicht-tekst">
-      <p>Wat je links ziet is een toplaag die het heeft begeven: het oppervlak is ruw
-      geworden, opengebarsten en niet meer schoon te krijgen. Het profiel eronder
-      mankeerde niets — dat gaat {{feit.levensduur_profiel}} mee. Er hoefde dus geen
-      kozijn uit; er moest een laag folie af en een nieuwe op.</p>
-    </div>
-    </div>
-  </div>
-</section>
-
-<section class="vlak-wit" id="projecten">
-  <div class="wrap">
-    <div class="sectie-kop">
-      <p class="opschrift">Projecten</p>
-      <h2>Klussen van dichtbij</h2>
-      <p>Van één kozijnhoek tot een heel appartementencomplex. Sleep de schuif over de
-      foto's om voor en na te vergelijken.</p>
-    </div>
-
-    <article class="project-groot verschijn" id="de-wissel">
-      <div class="project-beelden">
-        <figure class="project-hoofd"><x-beeld src="project-de-wissel-complex" sizes="(max-width:900px) calc(100vw - 48px), 640px" alt="Appartementencomplex De Wissel in Etten-Leur, met de herstelde kozijnen op alle verdiepingen"></figure>
-        <div class="project-duim">
-          <figure><x-beeld src="project-de-wissel-voor" sizes="(max-width:560px) 45vw, (max-width:900px) 25vw, 160px" alt="Een kozijnhoek bij De Wissel voor het herstel: de folie is verweerd en vlekkerig"><span class="etiket voor">Voor</span></figure>
-          <figure><x-beeld src="project-de-wissel-na" sizes="(max-width:560px) 45vw, (max-width:900px) 25vw, 160px" alt="Een kozijnhoek bij De Wissel na het herstel: strak en egaal"><span class="etiket na">Na</span></figure>
-          <figure><x-beeld src="project-de-wissel-hoogwerker" sizes="(max-width:560px) 45vw, (max-width:900px) 25vw, 160px" alt="Werk aan een kozijn op de verdieping, vanaf de hoogwerker"></figure>
-          <figure><x-beeld src="project-de-wissel-gevel" sizes="(max-width:560px) 45vw, (max-width:900px) 25vw, 160px" alt="Kopgevel van De Wissel met de herstelde kozijnen"></figure>
-        </div>
-      </div>
-      <div class="project-tekst">
-        <p class="plaats">Etten-Leur &middot; appartementencomplex</p>
-        <h3>De Wissel</h3>
-        <p>Bij appartementencomplex De Wissel hebben we alle beschadigde kozijnen
-        hersteld, van de begane grond tot de bovenste verdieping.</p>
-        <dl>
-          <dt>Werk</dt><dd>Alle beschadigde kozijnen, op elke verdieping</dd>
-          <dt>Op hoogte</dt><dd>Vanaf een hoogwerker en een steiger</dd>
-        </dl>
-        <p class="project-meer"><a href="/vve-en-woningcorporaties">Zo werken we voor VvE's en beheerders</a></p>
-      </div>
-    </article>
-
-    <article class="project-groot omgekeerd verschijn" id="kozijnhoek">
-      <div class="project-beelden">
-        {{schuif:hoek-v3|(max-width:900px) calc(100vw - 48px), 640px|Kozijnhoek voor het herstel: de folie is opengescheurd en de gele lijmlaag is zichtbaar|Dezelfde kozijnhoek na het herstel: strak en egaal, zonder naad|76}}
-      </div>
-      <div class="project-tekst">
-        <p class="plaats">Kozijnhoek &middot; houtnerffolie</p>
-        <h3>Een opengescheurde hoek</h3>
-        <p>In de hoek van deze onderdorpel was de folie opengescheurd, en zag je de gele
-        lijmlaag eronder. Nu loopt de nieuwe houtnerffolie strak om de hoek, zonder naad,
-        en ziet het kozijn er weer uit als nieuw.</p>
-      </div>
-    </article>
-
-    <article class="project-groot verschijn" id="hoek-bij-de-muur">
-      <div class="project-beelden">
-        {{schuif:muurhoek-v2|(max-width:900px) calc(100vw - 48px), 640px|Hoek van een kozijn tegen de muur voor het herstel: de folie op de stijl en de onderdorpel is gebarsten en in het verstek losgescheurd|Dezelfde hoek na het herstel: de nieuwe folie loopt strak door het verstek|60}}
-      </div>
-      <div class="project-tekst">
-        <p class="plaats">Stijl en dorpel &middot; wit</p>
-        <h3>Een hoek tegen de muur</h3>
-        <p>Op de stijl en de onderdorpel was de folie gebarsten, en in het verstek was hij
-        losgescheurd. Nu loopt de nieuwe houtnerffolie in één strakke lijn door het verstek,
-        tot tegen de muur.</p>
-      </div>
-    </article>
-
-    <div class="projecten-paar">
-      <article class="project verschijn" id="klein-raam">
-        {{schuif:raam-v2|(max-width:900px) calc(100vw - 48px), 540px|Klein kozijn voor het herstel: de folie is gebarsten en laat aan de onderkant los|Hetzelfde kleine kozijn na het herstel: strak en egaal}}
-        <p class="plaats">Klein raam &middot; crème</p>
-        <h3>Een klein raam, weer als nieuw</h3>
-        <p>De folie was gebarsten en liet aan de onderkant los. Nu is het kozijn rondom weer strak en egaal.</p>
-      </article>
-      <article class="project verschijn" id="groen">
-        {{schuif:groen-v3|(max-width:900px) calc(100vw - 48px), 540px|Groene onderdorpel voor het herstel: verweerd, met witte strepen en kale plekken|Dezelfde groene onderdorpel na het herstel: egaal groen met houtnerf}}
-        <p class="plaats">Groen &middot; RAL 6009</p>
-        <h3>Groen, weer egaal van kleur</h3>
-        <p>De groene folie op de onderdorpel was verweerd, met witte strepen en kale plekken. Nu is hij weer egaal groen, met de houtnerf die erbij hoort.</p>
-      </article>
-      <article class="project verschijn" id="antraciet">
-        {{schuif:antraciet-v2|(max-width:900px) calc(100vw - 48px), 540px|Antracietgrijze tussendorpel van een deur voor het herstel: gebarsten en verweerd|Dezelfde tussendorpel na het herstel: strak en egaal antraciet}}
-        <p class="plaats">Antracietgrijs &middot; RAL 7016</p>
-        <h3>Een tussendorpel in een deur</h3>
-        <p>De folie op de tussendorpel van deze glazen deur was gebarsten en verweerd. Nu is hij weer strak en egaal antraciet.</p>
-      </article>
-      <article class="project verschijn" id="verbinding">
-        {{schuif:verbinding-v2|(max-width:900px) calc(100vw - 48px), 540px|Verbinding van stijl en dorpel voor het herstel: de folie is verweerd en gebarsten|Dezelfde verbinding na het herstel: de nieuwe folie loopt strak om de hoek}}
-        <p class="plaats">Wit &middot; houtnerffolie</p>
-        <h3>Tot in de verbinding</h3>
-        <p>De folie was over het hele kozijn verweerd en gebarsten, ook waar de stijl op de dorpel aansluit. Nu loopt de nieuwe houtnerffolie strak om de verbinding.</p>
-      </article>
-      <article class="project verschijn" id="onderdorpel">
-        {{schuif:dorpel-v2|(max-width:900px) calc(100vw - 48px), 540px|Crème onderdorpel voor het herstel: dof, gebarsten en op plekken kaal|Dezelfde onderdorpel na het herstel: strak en egaal}}
-        <p class="plaats">Onderdorpel &middot; crème</p>
-        <h3>Een verweerde onderdorpel</h3>
-        <p>Op de onderdorpel was de folie dof en gebarsten, en op plekken helemaal weg. Nu is hij weer strak en egaal.</p>
-      </article>
-      <!-- Sinds 26 november 2026: elk paar is in perspectief op elkaar gelegd, zodat voor en na vanuit
-           dezelfde hoek lijken genomen (bron en werkwijze: README, "Voor/na-foto's"). De crèmewitte
-           kozijnen zijn eruit: op de voorfoto stond een raam open, en ze waren er alleen klein. -->
-      <article class="project verschijn" id="onderdorpel-van-voren">
-        {{schuif:dorpel-wit-v2|(max-width:900px) calc(100vw - 48px), 540px|Witte onderdorpel recht van voren voor het herstel: de folie is gebarsten en laat op plekken los|Dezelfde onderdorpel na het herstel: strak en egaal|74}}
-        <p class="plaats">Onderdorpel &middot; wit</p>
-        <h3>Een onderdorpel van voren</h3>
-        <p>De folie op deze onderdorpel was gebarsten en liet op plekken los. Nu is hij weer strak en egaal, met de houtnerf die erbij hoort.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="sectie-kop">
-      <p class="opschrift">Het werk</p>
-      <h2>Wat er tussen die twee foto's gebeurt</h2>
-      <p>Een dag geduldwerk, en het meeste daarvan gaat zitten in wat je achteraf niet
-      meer ziet.</p>
-    </div>
-    <div class="resultaten werkstappen verschijn">
-      <article class="resultaat">
-        <figure><x-beeld src="werk-oude-folie-verwijderen" sizes="(max-width:820px) calc(100vw - 48px), 360px" alt="De oude folie wordt met warmte van het kozijn verwijderd"></figure>
-        <div class="resultaat-tekst">
-          <p class="plaats">Stap één</p>
-          <h3>De oude folie eraf</h3>
-          <p>Met warmte en de juiste middelen gaat de oude folie eraf. Het profiel
-          eronder blijft heel: dat is precies het deel dat we behouden.</p>
-        </div>
-      </article>
-      <article class="resultaat">
-        <figure><x-beeld src="werk-kozijn-reinigen" sizes="(max-width:820px) calc(100vw - 48px), 360px" alt="De ondergrond van een kunststof kozijn wordt schoon en vetvrij gemaakt"></figure>
-        <div class="resultaat-tekst">
-          <p class="plaats">Stap twee</p>
-          <h3>Reinigen en vetvrij</h3>
-          <p>De oude lijmresten gaan eraf en de ondergrond wordt helemaal schoon en
-          vetvrij. Een schone ondergrond is de basis voor een strak resultaat.</p>
-        </div>
-      </article>
-      <article class="resultaat">
-        <figure><x-beeld src="werk-renolit-folie-aanbrengen" sizes="(max-width:820px) calc(100vw - 48px), 360px" alt="Nieuwe Renolit folie wordt op een kunststof onderdorpel aangebracht"></figure>
-        <div class="resultaat-tekst">
-          <p class="plaats">Stap drie</p>
-          <h3>De nieuwe folie erop</h3>
-          <p>Op maat gesneden, in één baan opgelegd, met de rakel aangedrukt en om de
-          rand gezet. Zo blijft er geen naad zichtbaar.</p>
-        </div>
-      </article>
+    <div class="vb-galerij">
+      <figure class="vb-item verschijn" id="kozijnhoek">
+        {{schuif:hoek-v3|(max-width:900px) calc(100vw - 48px), 560px|Kozijnhoek voor het herstel: de folie is opengescheurd en de gele lijmlaag is zichtbaar|Dezelfde kozijnhoek na het herstel: strak en egaal, zonder naad|76}}
+        <figcaption>Kozijnhoek</figcaption>
+      </figure>
+      <figure class="vb-item verschijn" id="hoek-bij-de-muur">
+        {{schuif:muurhoek-v2|(max-width:900px) calc(100vw - 48px), 560px|Hoek van een kozijn tegen de muur voor het herstel: de folie op de stijl en de onderdorpel is gebarsten en in het verstek losgescheurd|Dezelfde hoek na het herstel: de nieuwe folie loopt strak door het verstek|60}}
+        <figcaption>Hoek tegen de muur</figcaption>
+      </figure>
+      <figure class="vb-item verschijn" id="klein-raam">
+        {{schuif:raam-v2|(max-width:900px) calc(100vw - 48px), 560px|Klein kozijn voor het herstel: de folie is gebarsten en laat aan de onderkant los|Hetzelfde kleine kozijn na het herstel: strak en egaal}}
+        <figcaption>Klein raam &middot; crème</figcaption>
+      </figure>
+      <figure class="vb-item verschijn" id="groen">
+        {{schuif:groen-v3|(max-width:900px) calc(100vw - 48px), 560px|Groene onderdorpel voor het herstel: verweerd, met witte strepen en kale plekken|Dezelfde groene onderdorpel na het herstel: egaal groen met houtnerf}}
+        <figcaption>Groen &middot; RAL 6009</figcaption>
+      </figure>
+      <figure class="vb-item verschijn" id="antraciet">
+        {{schuif:antraciet-v2|(max-width:900px) calc(100vw - 48px), 560px|Antracietgrijze tussendorpel van een deur voor het herstel: gebarsten en verweerd|Dezelfde tussendorpel na het herstel: strak en egaal antraciet}}
+        <figcaption>Antracietgrijs &middot; RAL 7016</figcaption>
+      </figure>
+      <figure class="vb-item verschijn" id="verbinding">
+        {{schuif:verbinding-v2|(max-width:900px) calc(100vw - 48px), 560px|Verbinding van stijl en dorpel voor het herstel: de folie is verweerd en gebarsten|Dezelfde verbinding na het herstel: de nieuwe folie loopt strak om de hoek}}
+        <figcaption>Stijl en dorpel &middot; wit</figcaption>
+      </figure>
+      <figure class="vb-item verschijn" id="onderdorpel">
+        {{schuif:dorpel-v2|(max-width:900px) calc(100vw - 48px), 560px|Crème onderdorpel voor het herstel: dof, gebarsten en op plekken kaal|Dezelfde onderdorpel na het herstel: strak en egaal}}
+        <figcaption>Onderdorpel &middot; crème</figcaption>
+      </figure>
+      <figure class="vb-item verschijn" id="onderdorpel-van-voren">
+        {{schuif:dorpel-wit-v2|(max-width:900px) calc(100vw - 48px), 560px|Witte onderdorpel recht van voren voor het herstel: de folie is gebarsten en laat op plekken los|Dezelfde onderdorpel na het herstel: strak en egaal|74}}
+        <figcaption>Onderdorpel &middot; wit</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
 <section class="vlak-wit">
   <div class="wrap">
-    <div class="sectie-kop">
-      <p class="opschrift">Het resultaat</p>
-      <h2>Opgeleverd werk</h2>
-      <p>Dorpels, hoeken en aansluitingen van verschillende klussen. Zo wordt het bij jou
-      ook achtergelaten.</p>
-    </div>
-    <div class="strook verschijn">
-      <x-beeld src="na-strakke-dorpel" sizes="(max-width:700px) 50vw, 260px" alt="Onderdorpel met nieuwe Renolit folie, strak afgewerkt">
-      <x-beeld src="na-creme-hoek" sizes="(max-width:700px) 50vw, 260px" alt="Crème kozijnhoek met nieuwe folie, strak in verstek">
-      <x-beeld src="na-tussenstijl" sizes="(max-width:700px) 50vw, 260px" alt="Witte tussenstijl en dorpel na het herstel">
-      <x-beeld src="na-resultaat-kozijnhoek" sizes="(max-width:700px) 50vw, 260px" alt="Afgewerkte kozijnhoek na herstel met Renolit folie">
-    </div>
-    <div class="strook verschijn" style="margin-top:14px">
-      <x-beeld src="na-dorpelhoek" sizes="(max-width:700px) 50vw, 260px" alt="Hoek van een onderdorpel, de nieuwe folie strak omgezet">
-      <x-beeld src="na-herstelde-kozijnhoek" sizes="(max-width:700px) 50vw, 260px" alt="Kozijnhoek met nieuwe folie strak om de rand gezet">
-      <x-beeld src="na-verstek-hoek" sizes="(max-width:700px) 50vw, 260px" alt="Crème kozijn met een strakke verstekhoek na het herstel">
-      <x-beeld src="na-verweerde-dorpel-hersteld" sizes="(max-width:700px) 50vw, 260px" alt="Onderdorpel schoon en strak na het aanbrengen van nieuwe folie">
+    <h2 class="vb-kop">Meer opgeleverd werk</h2>
+    <div class="strook vb-strook verschijn">
+      <x-beeld src="na-strakke-dorpel" sizes="(max-width:560px) 50vw, 280px" alt="Onderdorpel met nieuwe Renolit folie, strak afgewerkt">
+      <x-beeld src="na-creme-hoek" sizes="(max-width:560px) 50vw, 280px" alt="Crème kozijnhoek met nieuwe folie, strak in verstek">
+      <x-beeld src="na-tussenstijl" sizes="(max-width:560px) 50vw, 280px" alt="Witte tussenstijl en dorpel na het herstel">
+      <x-beeld src="na-resultaat-kozijnhoek" sizes="(max-width:560px) 50vw, 280px" alt="Afgewerkte kozijnhoek na herstel met Renolit folie">
+      <x-beeld src="na-dorpelhoek" sizes="(max-width:560px) 50vw, 280px" alt="Hoek van een onderdorpel, de nieuwe folie strak omgezet">
+      <x-beeld src="na-herstelde-kozijnhoek" sizes="(max-width:560px) 50vw, 280px" alt="Kozijnhoek met nieuwe folie strak om de rand gezet">
+      <x-beeld src="na-verstek-hoek" sizes="(max-width:560px) 50vw, 280px" alt="Crème kozijn met een strakke verstekhoek na het herstel">
+      <x-beeld src="na-verweerde-dorpel-hersteld" sizes="(max-width:560px) 50vw, 280px" alt="Onderdorpel schoon en strak na het aanbrengen van nieuwe folie">
     </div>
   </div>
 </section>

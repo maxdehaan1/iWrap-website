@@ -892,18 +892,22 @@ op Vercel verloren. **Zet de site dus pas live als de koppeling werkt.**
   "kunnen deze wat verder uitgezoomd?"); de schuif neemt de maat van de foto over. **De hero blijft de schuine dorpel met het opgekrulde stuk
   folie** (`voor-gebarsten-dorpel`, ook bovenaan `/voorbeelden`): Max vindt die foto veel beter dan
   een frontale die preciezer over elkaar viel (26 november 2026). Niet vervangen zonder te vragen.
-- **De paren op `/voorbeelden`.** Drie grote blokken (De Wissel, een opengescheurde kozijnhoek,
-  een hoek tegen de muur) en een raster van zes: een klein raam, groen (RAL 6009), antracietgrijs
+- **De paren op `/voorbeelden`.** Sinds 28 november 2026 alleen de schuiven, met per foto een kort
+  bijschrift (welk deel, welke kleur); geen uitleg erbij (Max: "het spreekt voor zich wat er aan de
+  hand is"), geen De Wissel (die staat nog wel op de VvE-pagina) en geen werkstappen (die staan op
+  `/werkwijze`). Bovenaan groot dezelfde foto als de hero, daaronder twee kolommen (`content.css`,
+  "Voorbeelden op /voorbeelden"): de twee vierkante hoeken (opengescheurd, tegen de muur) en dan zes
+  van 4:3: een klein raam, groen (RAL 6009), antracietgrijs
   (RAL 7016), een witte verbinding, een crème onderdorpel en een witte onderdorpel van voren
   (Sony-foto's DSC05993 en DSC06101: op beide zie je de afstandhouder in het glas, dus van dezelfde
   hoogte genomen). De opengescheurde hoek komt uit de originelen in "voor na kozijn 2" (5 maart
   2026); de nafoto IMG_6539 is net als de voorfoto recht van voren genomen, de andere nafoto's meer
-  van opzij. Bovenaan staat dezelfde foto als in de hero. De crèmewitte kozijnen
+  van opzij. De crèmewitte kozijnen
   zijn eruit (op de voorfoto stond een raam open; oude link gaat naar `#projecten`). De
   originelen staan in Documents/iWrap/.../foto's voor website. Greefa, de Avery-fabriek en de
   villa zijn bewust weggelaten (facadefilm), de groene deur ook (alleen de dorpels waren
-  hersteld, op de foto lijkt het paneel van kleur veranderd). Teksten gaan over hoe het
-  eruitziet, nooit over water of lekkage, en zonder datums. Een voorfoto moet echt schade laten
+  hersteld, op de foto lijkt het paneel van kleur veranderd). Komt er ooit weer tekst bij: over hoe
+  het eruitziet, nooit over water of lekkage, en zonder datums. Een voorfoto moet echt schade laten
   zien: glad wit of helemaal geel is de tussenstap (oude folie of lijm er al af), niet gebruiken
   (Max, 26 november 2026). Altijd zonder EXIF opslaan (daar zit de GPS van het huis in).
 - **Voorbeelden op de homepage zijn links.** Elke foto in de strook "Zo ziet het eruit als we

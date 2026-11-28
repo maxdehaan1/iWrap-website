@@ -343,7 +343,7 @@ section.zelfde-vlak{padding-top:0;}
 /* Wat als eerste of laatste in een sectie staat, voegt geen eigen marge toe aan die ruimte
    (een kader onderaan gaf er anders 32px bij). */
 section > .wrap > :last-child,section > .wrap-smal > :last-child,.tekst > :last-child,
-.tekst-kolom > :last-child,.project > :last-child,.resultaat-tekst > :last-child,.sectie-voet > :last-child{margin-bottom:0;}
+.tekst-kolom > :last-child,.resultaat-tekst > :last-child,.sectie-voet > :last-child{margin-bottom:0;}
 section > .wrap > :first-child,section > .wrap-smal > :first-child,.tekst > :first-child{margin-top:0;}
 /* Precies één eenheid tussen de paginakop en wat eronder staat: de sectie-eenheid min de ruimte
    onder de paginakop (eerst kwam het op 114 in plaats van 116px uit). */
