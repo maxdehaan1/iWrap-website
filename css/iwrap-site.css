@@ -11,22 +11,9 @@
 .vergelijk-hint .greep{animation:iw-greep 2.5s var(--beweeg);}
 @keyframes iw-greep{0%{transform:scale(1);}12%{transform:scale(1.12);}30%,100%{transform:scale(1);}}
 
-/* 3. Film en stappen: de kaart van het stuk dat speelt, licht op */
-.stappen-film .stap-film{position:relative;cursor:pointer;border-radius:var(--radius);
-  transition:background-color var(--middel) var(--beweeg),box-shadow var(--middel) var(--beweeg);}
-.stappen-film .stap-film:hover{background-color:rgba(163,205,194,.08);}
-.stappen-film .stap-film.nu{background-color:rgba(163,205,194,.14);box-shadow:inset 0 0 0 1px rgba(163,205,194,.45);}
-.stap-voortgang{position:absolute;left:12px;right:12px;bottom:6px;height:3px;border-radius:3px;
-  background:var(--mint);transform-origin:left;transform:scaleX(0);opacity:.85;}
-.stap-film:not(.nu) .stap-voortgang{opacity:0;transition:opacity var(--middel) var(--beweeg);}
-
-/* 4. Offerte: vinkje in de stappenbalk, lader en bedankt */
+/* 4. Offerte: vinkje in de stappenbalk en bedankt */
 .stapknop[data-staat="klaar"] .nr{animation:iw-vink .45s var(--beweeg) both;}
 @keyframes iw-vink{0%{background-size:0 0;transform:scale(.86);}60%{transform:scale(1.04);}100%{background-size:14px 14px;transform:scale(1);}}
-.verzendstand.met-lader{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:14px;align-items:center;}
-.verzendstand.met-lader > :not(.verzend-lader){grid-column:2;}
-.verzend-lader{grid-row:1 / span 3;width:52px;}
-.verzend-lader > span{display:block;}
 .bedankt .vink.vink-anim{width:150px;height:auto;margin:0 auto 14px;background:none;border-radius:0;}
 .bedankt .vink.vink-anim svg{display:block;width:100%;height:auto;}
 .bd-baan{stroke:var(--mint-soft);stroke-width:15;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:0;}
@@ -63,21 +50,22 @@ tr.vandaag.vandaag-aan td:first-child::before{transform:scaleY(1);}
 tr.vandaag-aan .vandaag-chip{opacity:1;transform:scale(1);}
 .vandaag-weekend{margin-top:-.4em;font-size:0.98rem;color:var(--mint-ink);}
 
-/* 11. Scènes uit iwrap-animaties.js (werkgebied, vervangen, aanvraag, vve):
-   afgerond en met schaduw, zoals de andere tekeningen op de site */
-.iw-scene{max-width:760px;margin:0 0 clamp(24px,3vw,36px);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
-.iw-scene-smal{max-width:640px;margin-left:auto;margin-right:auto;}
-/* Op /werkgebied direct onder de paginakop: op de linkerrand, net als de kop en de tekst eronder. */
-.iw-scene-sectie .iw-scene{margin:0;}
-/* Een scène met de kop ernaast (/werkgebied): de scène links en zo breed mogelijk (de letters in de
-   tekening schalen mee), de kop verticaal in het midden. */
-.scene-naast{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:clamp(32px,4.5vw,64px);align-items:center;margin-bottom:clamp(44px,5vw,64px);}
-.scene-naast .iw-scene{max-width:none;}
-/* De ruimte voor de tekening staat al vast voordat het script hem tekent (1200 x 900), zodat de
-   kop ernaast of eronder niet verspringt. */
-.iw-scene[data-iwrap="werkgebied"]{aspect-ratio:4 / 3;}
-.scene-naast .sectie-kop{margin:0;}
-@media (max-width:900px){ .scene-naast{grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,40px);} }
+/* 11. De kaart op /werkgebied (src/kaart.html), met de kop ernaast */
+.kaart-naast{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,4.5vw,64px);align-items:center;margin-bottom:clamp(44px,5vw,64px);}
+.kaart-naast .sectie-kop{margin:0;}
+.nl-kaart{margin:0;}
+.nl-kaart svg{display:block;width:100%;max-width:460px;height:auto;margin:0 auto;overflow:visible;}
+.nl-kaart .land{fill:var(--mint);}
+.nl-kaart .water{fill:var(--paper);}
+.nl-kaart .plaatsen circle{fill:var(--white);stroke:var(--mint-deep);stroke-width:1.6;}
+.nl-kaart .basis{fill:var(--mint-deep);stroke:var(--white);stroke-width:2.5;}
+.nl-kaart text{font-family:var(--kop);font-weight:600;font-size:23px;fill:var(--ink);}
+.nl-kaart .thuis{font-weight:700;font-size:26px;paint-order:stroke;stroke:var(--mint);stroke-width:7px;stroke-linejoin:round;}
+@media (max-width:480px){ .nl-kaart text{font-size:28px;} .nl-kaart .thuis{font-size:31px;} }
+.nl-kaart figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:18px;font-size:.94rem;color:var(--sub);}
+.nl-kaart .punt{width:12px;height:12px;border-radius:50%;background:var(--white);border:2px solid var(--mint-deep);margin-left:14px;}
+.nl-kaart .punt-basis{background:var(--mint-deep);margin-left:0;}
+@media (max-width:900px){ .kaart-naast{grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,40px);} }
 
 @media (prefers-reduced-motion:reduce){
   .klusfilm-vervolg,.vandaag-chip,tr.vandaag td,tr.vandaag td:first-child::before,.profiel-oordeel i{transition:none;}
@@ -158,10 +146,11 @@ html:not(.js) .k3d-opnieuw,html:not(.js) .k3d-zin{display:none;}
 .k3d-kaart figcaption{margin-top:14px;}
 @media (prefers-reduced-motion:reduce){ .k3d-zin,.k3d-stappen button,.k3d-nr{transition:none;} }
 
-/* 13. 25 jaar zon: de hero op de homepage ------------------------------------------------
+/* 13. 25 jaar zon (/levensduur-kozijnfolie) ----------------------------------------------
    Zelfde speler en knoppen als onderdeel 12, maar vierkant en zonder kaart. Tot het script
    tekent staat de poster (het beginbeeld, als foto); zonder WebGL blijft die staan. Linksboven
    telt de teller de jaren zon; bij het herstel verdwijnt hij. */
+.kozijn-3d.k3d-zon{max-width:600px;margin:30px 0 34px;}
 .k3d-zon .k3d-beeld{aspect-ratio:1/1;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);background:#dce8ee;}
 .k3d-zon .kz-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
 .k3d-zon canvas{z-index:1;opacity:0;transition:opacity .4s var(--beweeg);}

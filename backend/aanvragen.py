@@ -99,9 +99,19 @@ def _tekst(waarde, lengte):
 def _geheel(waarde, laag, hoog, standaard):
     try:
         n = int(waarde)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return standaard
     return max(laag, min(hoog, n))
+
+
+def _uit(waarde, opties):
+    """De waarde als hij een van de opties is, anders "". Ook veilig als er een lijst of object
+    in plaats van tekst binnenkomt: dan is het geen fout aan onze kant, maar gewoon niet gekozen."""
+    return waarde if isinstance(waarde, str) and waarde in opties else ""
+
+
+def _lijst(waarde):
+    return waarde if isinstance(waarde, list) else []
 
 
 def cm(waarde):
@@ -127,21 +137,21 @@ def _kozijn(k, nr, manier, fouten):
     if not isinstance(k, dict):
         k = {}
     uit = {
-        "waar": k.get("waar") if k.get("waar") in WAAR else "",
-        "kant": k.get("kant") if k.get("kant") in KANT else "",
+        "waar": _uit(k.get("waar"), WAAR),
+        "kant": _uit(k.get("kant"), KANT),
         "plek": _tekst(k.get("plek"), 60),
         "aantal": _geheel(k.get("aantal"), 1, 20, 1),
         "heel": bool(k.get("heel")),
         "dichtbij": bool(k.get("dichtbij")),
         "aangestreept": manier == "streep" and bool(k.get("aangestreept")) and not k.get("heel"),
         # Welke stiften: geel = het kozijn, rood = een draairaam of deur.
-        "aanstreping": [s for s in ("kozijn", "draai") if s in (k.get("aanstreping") or [])]
+        "aanstreping": [s for s in ("kozijn", "draai") if s in _lijst(k.get("aanstreping"))]
                        if manier == "streep" and k.get("aangestreept") and not k.get("heel") else [],
         "regels": [],
         "breedte": 0,
         "hoogte": 0,
     }
-    for r in (k.get("regels") or [])[:MAX_REGELS]:
+    for r in _lijst(k.get("regels"))[:MAX_REGELS]:
         if not isinstance(r, dict):
             continue
         deel, lengte = _tekst(r.get("deel"), 40), cm(r.get("lengte"))
@@ -169,7 +179,7 @@ def schoon(invoer):
         raise Afgewezen(["Er kwam geen aanvraag mee."])
     fouten = []
     manier = invoer.get("manier")
-    if manier not in MANIEREN:
+    if not _uit(manier, MANIEREN):
         raise Afgewezen(["Kies eerst hoe je wilt laten zien wat er moet gebeuren."])
 
     a = {"manier": manier, "kozijnen": [], "papier": None, "complex": None}
@@ -178,8 +188,8 @@ def schoon(invoer):
         a["papier"] = {
             "tekeningen": _geheel(p.get("tekeningen"), 0, MAX_TEKENINGEN, 0),
             "fotos": _geheel(p.get("fotos"), 0, MAX_PAPIERFOTOS, 0),
-            "waar": [w for w in WAAR if w in (p.get("waar") or [])],
-            "kant": [w for w in KANT if w in (p.get("kant") or [])],
+            "waar": [w for w in WAAR if w in _lijst(p.get("waar"))],
+            "kant": [w for w in KANT if w in _lijst(p.get("kant"))],
         }
         if not a["papier"]["tekeningen"]:
             fouten.append("Voeg een foto van je tekening toe.")
@@ -214,7 +224,7 @@ def schoon(invoer):
         a["kozijnen"] = [_kozijn(k, i + 1, manier, fouten) for i, k in enumerate(kozijnen[:MAX_KOZIJNEN])]
 
     def keuze(sleutel, opties, standaard=""):
-        return invoer.get(sleutel) if invoer.get(sleutel) in opties else standaard
+        return _uit(invoer.get(sleutel), opties) or standaard
 
     a["kleur_nu"] = keuze("kleur_nu", KLEUR_NU)
     a["zijde"] = keuze("zijde", ZIJDE, "buiten")

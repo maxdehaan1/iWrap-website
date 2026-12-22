@@ -26,15 +26,6 @@
    hoeken netjes te krijgen, maar het schakelt position:sticky in de kaart uit
    en dan blijft de knoppenbalk onderaan niet meer in beeld. De hoeken worden
    daarom op het eerste en het laatste kind afgerond. */
-/* De uitweg voor wie het formulier niet ziet zitten. Bewust bovenaan en in
-   gewone taal: wie afhaakt op een formulier, haakt ook af op een verwijzing
-   die pas onderaan staat. */
-.liever-mailen{
-  margin:0 0 16px;padding:14px 20px;
-  background:var(--mint-wash);border:1px solid var(--mint);border-radius:var(--radius);
-  font-size:1rem;color:var(--ink-soft);
-}
-.liever-mailen a{font-weight:600;color:var(--mint-deep);}
 .uitweg-kaart{border-color:var(--mint);}
 /* De wintermelding: in dezelfde vorm als de mailuitweg, maar koeler van kleur. */
 .wintermelding{
@@ -278,6 +269,7 @@
 /* Bedankt ----------------------------------------------------------------- */
 
 .bedankt{text-align:center;padding:clamp(34px,5vw,60px) clamp(22px,3vw,40px);}
+.bedankt h2:focus{outline:none;}
 .bedankt .vink{
   width:64px;height:64px;border-radius:50%;margin:0 auto 22px;background:var(--mint);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='none' stroke='%2322262a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
@@ -682,8 +674,3 @@ html.streep-open,html.streep-open body{overflow:hidden;}
 .manier-tekst{display:contents;}
 @media (min-width:821px){ .manier-breed .manier-tekst{display:flex;} }
 .complex .veld{margin-bottom:18px;}
-
-/* Op een telefoon staat het formulier zo hoger in beeld: de animatie boven het formulier
-   (foto, strepen, versturen, vaste prijs) zegt hetzelfde als de vier kaarten in stap 1.
-   Op een groter scherm blijft hij staan. (Audit 17 november, F4.) */
-@media (max-width:820px){ .iw-scene[data-iwrap="aanvraag"]{display:none;} }

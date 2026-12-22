@@ -522,8 +522,14 @@ section.na-hero{padding-top:calc(clamp(64px,8.5vw,116px) - clamp(40px,5vw,64px))
 table{border-collapse:collapse;width:100%;font-size:1rem;min-width:520px;}
 th,td{text-align:left;padding:15px 20px;border-bottom:1px solid var(--line);vertical-align:top;}
 th{font-family:var(--kop);font-weight:600;font-size:.94rem;letter-spacing:0;color:var(--ink-soft);background:var(--paper);}
-tr:last-child td{border-bottom:none;}
+tr:last-child td,tr:last-child th[scope=row]{border-bottom:none;}
+th[scope=row]{font-family:inherit;font-weight:700;font-size:inherit;color:var(--ink);background:none;}
 td strong{color:var(--ink);}
+/* Op een telefoon past elke tabel in beeld: niets om opzij te schuiven, dus ook niets om te missen. */
+@media (max-width:640px){
+  table{min-width:0;font-size:.94rem;}
+  th,td{padding:12px 10px;overflow-wrap:break-word;hyphens:auto;}
+}
 
 /* Reviews -----------------------------------------------------------------
    Drie vormen, alle drie aan te klikken naar Google: de badge bovenaan elke

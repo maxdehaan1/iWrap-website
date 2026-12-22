@@ -4,8 +4,7 @@
    js/iwrap-site.js: het gedrag op de bestaande pagina's. Eén bestand voor de
    hele site. Elk onderdeel zoekt zijn eigen element op de pagina en doet niets
    als dat er niet is, dus dit bestand kan op elke pagina staan. Laad het als
-   laatste: ná js/iwrap-animaties.js (de motor met de logo-animaties en de
-   scènes), main.js, film.js en doorsnede.js.
+   laatste: ná main.js, film.js en doorsnede.js.
 
    Spelregels (uit de Motion Kit):
    - alles wat veegt, rolt of glanst volgt de schuinte van het beeldmerk: 64,56°;
@@ -137,94 +136,15 @@
     }
   })();
 
-  /* 3. De film en de stappen eronder (homepage) ---------------------------- */
-  /* De stap die de film op dat moment laat zien, licht op; een klik op een stap
-     laat de film daar verder spelen. Werkt met film.js, dat elk beeld een
-     "filmtijd"-gebeurtenis geeft en window.iwrapFilm.speelVanaf(t) kent.
-     Welk stuk film bij welke kaart hoort: data-film-van en data-film-tot op de
-     kaart (in seconden). Zonder die attributen hoort kaart 1 bij "Stap 1" in de
-     film, kaart 2 bij "Stap 2", enzovoort. */
-  (function () {
-    var film = document.querySelector("[data-film]");
-    if (!film) return;
-    var rij = film.nextElementSibling;
-    while (rij && !rij.classList.contains("stappen")) rij = rij.nextElementSibling;
-    if (!rij || !window.iwrapFilm || !window.iwrapFilm.speelVanaf) return;
-    var HOOFDSTUKKEN = [[2.4, 4.8], [4.8, 6.95], [6.95, 9.05], [9.05, 11.25]];
-    var kaarten = $$(".stap", rij).map(function (k, i) {
-      var van = parseFloat(k.getAttribute("data-film-van")), tot = parseFloat(k.getAttribute("data-film-tot"));
-      if (isNaN(van) || isNaN(tot)) {
-        if (!HOOFDSTUKKEN[i]) return null;
-        van = HOOFDSTUKKEN[i][0]; tot = HOOFDSTUKKEN[i][1];
-      }
-      var kop = k.querySelector("h3");
-      k.classList.add("stap-film");
-      k.setAttribute("role", "button");
-      k.tabIndex = 0;
-      k.setAttribute("aria-label", "Bekijk in de film: " + (kop ? kop.textContent.trim() : "stap " + (i + 1)));
-      var balk = document.createElement("span");
-      balk.className = "stap-voortgang";
-      balk.setAttribute("aria-hidden", "true");
-      k.appendChild(balk);
-      function kies(e) {
-        if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
-        e.preventDefault();
-        var r = film.getBoundingClientRect();
-        if (r.top < 0 || r.bottom > window.innerHeight) film.scrollIntoView({ behavior: RUSTIG ? "auto" : "smooth", block: "center" });
-        window.iwrapFilm.speelVanaf(van);
-      }
-      k.addEventListener("click", kies);
-      k.addEventListener("keydown", kies);
-      return { el: k, van: van, tot: tot, balk: balk };
-    }).filter(Boolean);
-    rij.classList.add("stappen-film");
-    film.addEventListener("filmtijd", function (e) {
-      var t = e.detail;
-      kaarten.forEach(function (k) {
-        var nu = t >= k.van && t < k.tot, klaar = t >= k.tot;
-        k.el.classList.toggle("nu", nu);
-        k.el.classList.toggle("gezien", klaar);
-        k.balk.style.transform = "scaleX(" + (nu ? fase(t, k.van, k.tot - k.van) : klaar ? 1 : 0).toFixed(3) + ")";
-      });
-    });
-  })();
-
-  /* 4. Offerte: de lader tijdens het versturen, en het bedankt-moment --------- */
-  /* offerte.js hoeft hiervoor niet te veranderen. Zodra de verzendstand met de
-     voortgangsbalk verschijnt, draait de lader uit de Motion Kit ernaast. Zodra
-     het bedankt-blok er staat, wordt het vinkje een klein moment: de banen uit
+  /* 4. Offerte: het bedankt-moment -------------------------------------------- */
+  /* offerte.js hoeft hiervoor niet te veranderen. Zodra het bedankt-blok er staat, wordt het vinkje een klein moment: de banen uit
      het logo rollen uit, de cirkel wordt aangedrukt en het vinkje tekent zich. */
   (function () {
     var kaart = document.querySelector(".offerte-kaart");
     if (!kaart) return;
-    var stand = kaart.querySelector(".verzendstand"), lader = null, vak = null;
-    function weg() {
-      if (lader) { lader.destroy(); lader = null; }
-      if (vak && vak.parentNode) vak.parentNode.removeChild(vak);
-      vak = null;
-      if (stand) stand.classList.remove("met-lader");
-    }
-    if (stand && window.iWrapMotion) {
-      var werkLader = function () {
-        var balk = stand.querySelector(".verzend-balk");
-        var aan = !stand.hidden && balk && !balk.hidden;
-        if (aan && !lader) {
-          vak = document.createElement("span");
-          vak.className = "verzend-lader";
-          vak.setAttribute("aria-hidden", "true");
-          var binnen = document.createElement("span");
-          vak.appendChild(binnen);
-          stand.insertBefore(vak, stand.firstChild);
-          stand.classList.add("met-lader");
-          lader = window.iWrapMotion.mount(binnen, "loader", { theme: "light", pad: 4, label: "" });
-        } else if (!aan && lader) weg();
-      };
-      new MutationObserver(werkLader).observe(stand, { attributes: true, subtree: true, attributeFilter: ["hidden"] });
-    }
     new MutationObserver(function () {
       var vink = kaart.querySelector(".bedankt .vink:not(.vink-anim)");
       if (!vink) return;
-      weg();
       bedankt(vink);
     }).observe(kaart, { childList: true });
 

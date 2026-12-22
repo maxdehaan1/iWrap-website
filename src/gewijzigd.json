@@ -1,55 +1,55 @@
 {
  "404": {
-  "datum": "2026-11-19",
-  "hash": "aeac159e431b"
+  "datum": "2026-12-22",
+  "hash": "dde46e4b7b2a"
  },
  "algemene-voorwaarden": {
   "datum": "2026-11-18",
   "hash": "e63445eb5ffb"
  },
  "contact": {
-  "datum": "2026-11-26",
-  "hash": "b065619cecd3"
+  "datum": "2026-12-22",
+  "hash": "d79243874143"
  },
  "dakkapel-kozijnen": {
-  "datum": "2026-11-26",
-  "hash": "c70f08bf7281"
+  "datum": "2026-12-22",
+  "hash": "666465eef583"
  },
  "index": {
-  "datum": "2026-11-28",
-  "hash": "f52a69f42b17"
+  "datum": "2026-12-22",
+  "hash": "17f6e62bdc27"
  },
  "kosten": {
-  "datum": "2026-11-18",
-  "hash": "28ec9c99ad52"
+  "datum": "2026-12-22",
+  "hash": "8db12a75e97f"
  },
  "kozijnmerken/index": {
   "datum": "2026-11-26",
   "hash": "6fb1f5ca3157"
  },
  "kunststof-kozijn-herstellen": {
-  "datum": "2026-11-26",
-  "hash": "97719b9699cc"
+  "datum": "2026-12-22",
+  "hash": "a35450479f9f"
  },
  "levensduur-kozijnfolie": {
-  "datum": "2026-11-26",
-  "hash": "fd23b69ef022"
+  "datum": "2026-12-22",
+  "hash": "0c5fb788662a"
  },
  "max": {
   "datum": "2026-11-26",
   "hash": "bfa9b7b20db1"
  },
  "offerte": {
-  "datum": "2026-11-26",
-  "hash": "4109e3e76238"
+  "datum": "2026-12-22",
+  "hash": "a22effe0870b"
  },
  "over-iwrap": {
-  "datum": "2026-11-26",
-  "hash": "da7025c4d95d"
+  "datum": "2026-12-22",
+  "hash": "95c8cd3b11c0"
  },
  "privacy": {
-  "datum": "2026-11-26",
-  "hash": "3291e9bb338c"
+  "datum": "2026-12-22",
+  "hash": "daae4236a944"
  },
  "rolluikkast-herstellen": {
   "datum": "2026-11-26",
@@ -60,27 +60,27 @@
   "hash": "aef46493d95c"
  },
  "veelgestelde-vragen": {
-  "datum": "2026-11-26",
-  "hash": "d37db16d86ab"
+  "datum": "2026-12-22",
+  "hash": "19a235ae1cb8"
  },
  "voor-kozijnbedrijven": {
-  "datum": "2026-11-26",
-  "hash": "02a8d9fb96fa"
+  "datum": "2026-12-22",
+  "hash": "4e794218fcbf"
  },
  "voorbeelden": {
-  "datum": "2026-11-28",
-  "hash": "5ff9b47e6985"
+  "datum": "2026-12-22",
+  "hash": "3250808ef36b"
  },
  "vve-en-woningcorporaties": {
-  "datum": "2026-11-28",
-  "hash": "9a8b03889f1c"
+  "datum": "2026-12-22",
+  "hash": "69892d6b0708"
  },
  "werkgebied": {
-  "datum": "2026-11-26",
-  "hash": "face1de480e9"
+  "datum": "2026-12-22",
+  "hash": "8e2abefc07fd"
  },
  "werkwijze": {
-  "datum": "2026-11-26",
-  "hash": "f8f79788c0ea"
+  "datum": "2026-12-22",
+  "hash": "13be76936ebf"
  }
 }

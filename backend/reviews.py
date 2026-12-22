@@ -6,7 +6,7 @@ komt alles rechtstreeks van Google en loopt het vanzelf mee met elke nieuwe
 review. Zonder sleutel geeft dit reviews.json terug: de stand van de laatste build.
 
 Google wordt hooguit een paar keer per dag gevraagd. Een opgehaalde stand blijft
-zes uur goed, in de opslag en in Vercels eigen cache. Dat is zo'n honderd
+drie uur goed, in de opslag en in Vercels eigen cache. Dat is zo'n 250
 aanvragen per maand, ruim binnen wat Google gratis laat doen.
 """
 
@@ -20,7 +20,7 @@ from . import instellingen as cfg
 from .opslag import Fout, opslag
 
 BESTAND = cfg.ROOT / "reviews.json"
-VERS = 6 * 3600
+VERS = 3 * 3600
 SLEUTEL = "reviews:google"
 MAX_KAARTEN = 8
 MIN_TEKST = 40     # "Top!" zegt een bezoeker weinig; die laten we op Google

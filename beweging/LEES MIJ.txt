@@ -23,7 +23,7 @@ render eerst één korte video en kijk die na.
 
 Bouwen en renderen:
 
-  python3 tools/build.py                          bouwt dist/iwrap-motion.js, dist/iwrap-film.js (de motor voor de site),
+  python3 tools/build.py                          bouwt dist/iwrap-motion.js, dist/iwrap-film.js,
                                                   dist/iwrap-video.js (alleen om te renderen) en de showcase
   python3 tools/logos.py                          maakt de logoset (SVG, PNG, favicon, deelafbeelding) in web/logo
   (de encoder wordt zo nodig vanzelf gebouwd; met de hand: swiftc -O -swift-version 5 tools/encode.swift -o tools/encode)
@@ -50,5 +50,8 @@ computer zonder grafische kaart rekent Chrome dat met de processor uit (trager, 
 Gewijzigd op 15 november 2026: het gereedschap is nagebouwd naar het echte. Een trekkrabber zoals de Bahco 665
 haalt de lijm weg, een doek maakt schoon en vetvrij (geen spuitfles meer), en de rakel is een blauwe folie-rakel met
 een zwarte viltstrook. Zo in de 3D-animatie, het close-up van de klusfilm, de werkwijzefilm en de doorsnede.
+
+Gewijzigd op 22 december 2026: de site laadt dist/iwrap-film.js niet meer; de motor maakt alleen nog video's. Nieuw is
+de korte klusfilm van 30 seconden (SC.klusKort, in film2.src.js) en tools/kaart.py (de kaart op /werkgebied).
 
 De kaart is gebaseerd op Natural Earth (publiek domein), vereenvoudigd; Flevoland is met de hand toegevoegd.

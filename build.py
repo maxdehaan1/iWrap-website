@@ -399,7 +399,8 @@ def render_reviewstrook(kop="Wat klanten over ons zeggen"):
         <p class="opschrift">Google-reviews</p>
         <h2 id="rv-titel">{kop}</h2>
         <p class="rv-inleiding">In {BEDRIJF["ervaring_jaren"]} jaar hebben we duizenden kozijnen hersteld, door heel
-        Nederland. Een deel van die klanten schreef er een review over.</p>
+        Nederland. Een deel van die klanten schreef er een review over. Hieronder staat een selectie
+        van vier en vijf sterren; op Google lees je ze allemaal.</p>
       </div>
       <a class="rv-totaal" href="{url}" target="_blank" rel="noopener">
         <span class="rv-cijfer">{{{{rv.score}}}}</span>
@@ -621,6 +622,11 @@ def localbusiness(met_reviews=True):
             "longitude": b["lon"],
         },
         "areaServed": {"@type": "Country", "name": "Nederland"},
+        # Alleen wat ook zichtbaar op de site staat (footer en Over iWrap).
+        "foundingDate": b["opgericht"],
+        "vatID": b["btw"],
+        "identifier": {"@type": "PropertyValue", "propertyID": "KvK", "value": b["kvk"]},
+        "knowsAbout": ["Kunststof kozijnen herstellen", "Renolit folie", "Kozijnfolie"],
         "sameAs": [b["instagram"], b["reviews_url"]],
         "description": (
             "iWrap is specialist in kozijnfolie en herstelt kunststof kozijnen met "
@@ -634,6 +640,12 @@ def localbusiness(met_reviews=True):
     # structured data op je eigen site staan. Op de pagina zelf blijven ze gewoon staan.
     # (Audit 17 november 2026, V2.)
     return gegevens
+
+
+def website_schema():
+    """Vertelt zoekmachines hoe de site heet en van wie hij is."""
+    return {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": BEDRIJF["naam"],
+            "inLanguage": "nl-NL", "publisher": {"@id": SITE + "/#bedrijf"}}
 
 
 def breadcrumbs(kruimels):
@@ -799,12 +811,12 @@ def render(slug, meta, inhoud, ver):
     preload = ""
     if meta.get("preload"):
         preload = (
-            '<link rel="preload" as="image" href="%s" '
+            '<link rel="preload" as="image" fetchpriority="high" href="%s" '
             'imagesrcset="%s" imagesizes="%s">\n'
             % (meta["preload"]["src"], meta["preload"]["srcset"], meta["preload"].get("sizes", "100vw"))
         )
 
-    graph = [localbusiness(met_reviews='<article class="review' in inhoud)]
+    graph = [localbusiness(met_reviews='<article class="review' in inhoud), website_schema()]
     kruimels = [("Home", "/")] + [
         (n, u) for n, u in meta.get("kruimels", [])
     ]
@@ -868,9 +880,9 @@ def substitueer(tekst):
             # Vaste spaties: het nummer breekt nooit over twee regels (06 1441 / 5877).
             return bron[sleutel].replace(" ", "\u00a0")
         return bron[sleutel]
-    # Eerst de vaste blokken uit src/ (film, doorsnede, vergelijking): die bevatten
+    # Eerst de vaste blokken uit src/ (film, doorsnede, vergelijking, kaart): die bevatten
     # zelf ook plekhouders, zoals het reviewcijfer.
-    for blok in ("film", "doorsnede", "vergelijking"):
+    for blok in ("film", "doorsnede", "vergelijking", "kaart"):
         if "{{%s}}" % blok in tekst:
             bron = (SRC.parent / (blok + ".html")).read_text(encoding="utf-8")
             tekst = tekst.replace("{{%s}}" % blok, re.sub(r"<!--.*?-->\n", "", bron, count=1, flags=re.S).strip())

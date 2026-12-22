@@ -194,7 +194,7 @@
     // voor/na-scheidslijn en labels
     var divG = G(cam), divLine = Li(divG, 0, 0, 0, 0, '#FFFFFF', 8), tagNa = new Tag(divG, 'NA', 0, 0, K.mintDeep, '#FFFFFF'), tagVoor = new Tag(divG, 'VOOR', 0, 0, '#FFFFFF', K.rust);
     // pluspunten (schermruimte)
-    var chips = ['10 jaar garantie op de folie', 'Opgeruimd achtergelaten', 'Gratis kozijncheck erbij'].map(function (s, k) {
+    var chips = ['10 jaar garantie op de folie', 'Opgeruimd achtergelaten', 'Vaste prijs vooraf'].map(function (s, k) {
       var cg = G(g), w = 0, tx;
       var bgR = Rc(cg, 0, 0, 100, 62, 31, '#FFFFFF'); Ci(cg, 31, 31, 16, K.mintDeep);
       Pa(cg, 'M23.5 31l5.4 5.8l9.6 -11.4', 'none', { stroke: '#FFFFFF', 'stroke-width': 3.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
@@ -485,7 +485,8 @@
     T.close = T.street + 13.6; T.closeD = 13.0;
     T.back = T.close + T.closeD;
     T.mapOut = T.back + 7.4;
-    T.end = T.mapOut + 3.6;
+    // De korte versie slaat de tweede kaart ("Door heel Nederland") over: de opening laat dat al zien.
+    T.end = T.mapOut + (o.kort ? 0 : 3.6);
     var street = new StreetShot(st, root, T);
     var close = new CloseShot(st, root);
     var mapOut = new MapShot(st, root, { T: T, dest: o.dest });
@@ -511,6 +512,7 @@
       { t0: T.back + 2.0, t1: T.mapOut - 0.3, text: 'Weer als nieuw.' },
       { t0: T.mapOut + 0.7, t1: T.end - 0.2, text: 'Door heel Nederland.' }
     ];
+    if (o.kort) captions.pop();
     return {
       captions: captions, duration: dur, irisOff: T.street + 0.95,
       render: function (t, rakel) {
@@ -534,7 +536,7 @@
           else close.clip.off();
         }
         // kaart, uitgezoomd
-        var mOn = to >= 0 && te < WD + 0.05;
+        var mOn = !o.kort && to >= 0 && te < WD + 0.05;
         show(mapOut.g, mOn);
         if (mOn) {
           mapOut.render(t, 'out', to);
@@ -552,5 +554,30 @@
         }
         rakel.draw(p);
       }
+    };
+  };
+
+  /* --- de korte klusfilm, voor op de site --------------------------------------------- */
+  /* Dezelfde film, in een half minuutje: de titel aan het begin en de tweede kaart zijn eruit, en elk
+     hoofdstuk loopt sneller. TEMPO koppelt de tijd in de korte film aan die in de lange, met een
+     vloeiende lijn erdoorheen, zodat het tempo nergens met een ruk verandert. */
+  SC.klusKort = function (o) {
+    var lang = SC.klus({ frame: o.frame, dest: o.dest, ondertitels: false, kort: true }), T = lang.T;
+    var TEMPO = [[0, T.book + 0.1], [3.4, T.route], [6.2, T.street], [8.2, T.street + 3.4], [10.4, T.street + 7.1],
+      [13.2, T.close], [22.4, T.back], [26.8, T.end], [30.5, T.end + 4.9]];
+    var n = TEMPO.length, d = [], m = [], i;
+    for (i = 0; i < n - 1; i++) d.push((TEMPO[i + 1][1] - TEMPO[i][1]) / (TEMPO[i + 1][0] - TEMPO[i][0]));
+    for (i = 0; i < n; i++) m.push(i === 0 ? d[0] : i === n - 1 ? d[n - 2] : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i]));
+    function naarLang(t) {
+      for (var j = 0; j < n - 2 && t > TEMPO[j + 1][0]; j++);
+      var h = TEMPO[j + 1][0] - TEMPO[j][0], u = clamp((t - TEMPO[j][0]) / h, 0, 1), u2 = u * u, u3 = u2 * u;
+      return (2 * u3 - 3 * u2 + 1) * TEMPO[j][1] + (u3 - 2 * u2 + u) * h * m[j] + (3 * u2 - 2 * u3) * TEMPO[j + 1][1] + (u3 - u2) * h * m[j + 1];
+    }
+    function naarKort(x) { var a = 0, b = TEMPO[n - 1][0]; for (var j = 0; j < 40; j++) { var c = (a + b) / 2; if (naarLang(c) < x) a = c; else b = c; } return a; }
+    var duur = TEMPO[n - 1][0];
+    return {
+      svg: lang.svg, duration: duur, rest: duur, T: T,
+      captions: lang.captions.map(function (c) { return { t0: naarKort(c.t0), t1: naarKort(c.t1), text: c.text }; }),
+      render: function (t) { lang.render(naarLang(t)); }
     };
   };

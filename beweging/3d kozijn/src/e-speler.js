@@ -101,7 +101,17 @@
     } else speel(0);
   }
   function start() {
-    Array.prototype.forEach.call(document.querySelectorAll("[data-kozijn-zon]"), zonSpeler);
+    // De motor starten kost een telefoon merkbaar rekentijd: pas doen als de animatie bijna in beeld is.
+    // Tot dan staat de poster er.
+    Array.prototype.forEach.call(document.querySelectorAll("[data-kozijn-zon]"), function (fig) {
+      if (!window.IntersectionObserver) { zonSpeler(fig); return; }
+      var kijker = new IntersectionObserver(function (es) {
+        if (!es.some(function (e) { return e.isIntersecting; })) return;
+        kijker.disconnect();
+        zonSpeler(fig);
+      }, { rootMargin: "500px 0px" });
+      kijker.observe(fig);
+    });
     Array.prototype.forEach.call(document.querySelectorAll("[data-kozijn-3d]"), speler);
   }
   if (typeof document !== "undefined") {

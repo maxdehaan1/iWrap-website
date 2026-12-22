@@ -233,11 +233,6 @@
    gecentreerde kop (op /voor-kozijnbedrijven stonden ze gecentreerd onder een linkse kop). */
 .sectie-kop.midden ~ .merken{justify-content:center;}
 
-/* 25 jaar zon bij "Waarom herstellen werkt": in het midden, niet breder dan een foto. */
-.kozijn-3d.zon-midden{max-width:600px;margin:0 auto clamp(34px,4.5vw,56px);}
-/* Het bijschrift staat in het midden, net als de kop en de animatie erboven. */
-.kozijn-3d.zon-midden figcaption{text-align:center;}
-
 /* De korte linktekst onder een voorbeeld ("Dit herken ik ->") niet over twee regels. */
 .pijl{white-space:nowrap;}
 
