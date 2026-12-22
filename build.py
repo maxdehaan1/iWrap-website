@@ -399,8 +399,7 @@ def render_reviewstrook(kop="Wat klanten over ons zeggen"):
         <p class="opschrift">Google-reviews</p>
         <h2 id="rv-titel">{kop}</h2>
         <p class="rv-inleiding">In {BEDRIJF["ervaring_jaren"]} jaar hebben we duizenden kozijnen hersteld, door heel
-        Nederland. Een deel van die klanten schreef er een review over. Hieronder staat een selectie
-        van vier en vijf sterren; op Google lees je ze allemaal.</p>
+        Nederland. Een deel van die klanten schreef er een review over.</p>
       </div>
       <a class="rv-totaal" href="{url}" target="_blank" rel="noopener">
         <span class="rv-cijfer">{{{{rv.score}}}}</span>

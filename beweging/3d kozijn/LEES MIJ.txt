@@ -17,7 +17,7 @@ Wat hier staat
                       (de schaduwen draaien mee), de folie verweert maar verkleurt niet, dan ons herstel.
                       Ook de buitenlucht (zonLicht) die de andere animaties gebruiken.
     src/g-werkwijze.js de werkwijzefilm (homepage), sinds 19 november 2026 rond de aanvraag
-                      (15 seconden): verweerd kozijn, een telefoon die het hele kozijn fotografeert, een vinger
+                      (16 seconden): verweerd kozijn, een telefoon die het hele kozijn fotografeert, een vinger
                       die geel (kozijn) en rood (draairaam) aanstreept zoals op het formulier en verstuurt, de
                       offerte met een vaste totaalprijs, het werk in één kort shot (warmte, een
                       zachte overgang, nieuwe folie), klaar. js/film.js speelt hem. Proefbeelden:

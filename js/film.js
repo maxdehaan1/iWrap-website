@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------------------
-   De werkwijzefilm (homepage): 15 seconden, van verweerd kozijn via de
+   De werkwijzefilm (homepage): 16 seconden, van verweerd kozijn via de
    aanvraag (foto, aanstrepen, vaste prijs) tot oplevering, in 3D, met hetzelfde
    crème kozijn en dezelfde lucht als de rest van de site.
 
@@ -21,8 +21,8 @@
   if (!film) return;
   var W3 = window.iwrapKozijnWerkwijze;
   var doek = film.querySelector(".film-doek");
-  var DUUR = W3 ? W3.duur : 15;
-  var BLOKKEN = W3 ? W3.blokken : [0, 2.0, 4.3, 7.0, 9.6, 12.6, 13.6];
+  var DUUR = W3 ? W3.duur : 16;
+  var BLOKKEN = W3 ? W3.blokken : [0, 2.0, 4.3, 8.0, 10.6, 13.6, 14.6];
   // Het laatste blok is de eindkaart, het blok ervoor "Klaar".
   var SLOT = BLOKKEN[BLOKKEN.length - 1], KLAAR = BLOKKEN[BLOKKEN.length - 2];
   var kan = !!(W3 && doek && doek.getContext && W3.kan());

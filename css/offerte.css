@@ -26,6 +26,15 @@
    hoeken netjes te krijgen, maar het schakelt position:sticky in de kaart uit
    en dan blijft de knoppenbalk onderaan niet meer in beeld. De hoeken worden
    daarom op het eerste en het laatste kind afgerond. */
+/* De uitweg voor wie het formulier niet ziet zitten. Bewust bovenaan en in
+   gewone taal: wie afhaakt op een formulier, haakt ook af op een verwijzing
+   die pas onderaan staat. */
+.liever-mailen{
+  margin:0 0 16px;padding:14px 20px;
+  background:var(--mint-wash);border:1px solid var(--mint);border-radius:var(--radius);
+  font-size:1rem;color:var(--ink-soft);
+}
+.liever-mailen a{font-weight:600;color:var(--mint-deep);}
 .uitweg-kaart{border-color:var(--mint);}
 /* De wintermelding: in dezelfde vorm als de mailuitweg, maar koeler van kleur. */
 .wintermelding{

@@ -2526,10 +2526,20 @@
     if (dip > 0.001) { ctx.fillStyle = "rgba(247,246,243," + (0.9 * E.zacht(dip)).toFixed(3) + ")"; ctx.fillRect(0, 0, W, H); }
   }
 
+  /* De film duurt een seconde langer dan het verhaal hierboven: het aanstrepen loopt iets rustiger,
+     zodat de zin ernaast te lezen is. filmTijd: van filmtijd naar verhaaltijd; WFILM: wat de speler ziet. */
+  var WRUST = 1;
+  function filmTijd(t) {
+    var a = WBLOKKEN[2], b = WBLOKKEN[3];
+    if (t <= a) return t;
+    return t < b + WRUST ? a + (t - a) * (b - a) / (b - a + WRUST) : t - WRUST;
+  }
+  var WFILM = { duur: WDUUR + WRUST, blokken: WBLOKKEN.map(function (t, i) { return i > 2 ? t + WRUST : t; }) };
+
   function tekenWerkwijze(ctx, t, W, H, opties) {
     opties = opties || {};
     gebruik(WERK_VERHAAL);
-    t = klem(t, 0, WDUUR);
+    t = klem(filmTijd(t), 0, WDUUR);
     var st = staat(t), c = maakCamera(camVoorWerk(t), W, H), z = zonesVoor(st), boven = [];
     // de zon staat in de ochtend linksboven en schuift rustig een stukje op
     var L = zonLicht(t, W, H, 1, { s: mix(0.27, 0.36, t / WDUUR) });
@@ -2688,7 +2698,7 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   }
 
-  window.iwrapKozijnWerkwijze = { teken: tekenWerkwijze, duur: WDUUR, blokken: WBLOKKEN, kan: function () { return !!motorStart(1536); } };
+  window.iwrapKozijnWerkwijze = { teken: tekenWerkwijze, duur: WFILM.duur, blokken: WFILM.blokken, kan: function () { return !!motorStart(1536); } };
   window.iwrapKozijnZon = { teken: tekenZon, duur: ZDUUR, stappen: ZSTAPPEN, zinnen: ZZINNEN, jaren: tellerJaren };
   window.iwrapKozijn3D = {
     teken: teken, duur: DUUR, stappen: STAPPEN, zinnen: ZINNEN, start: start,

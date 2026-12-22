@@ -194,7 +194,7 @@
     // voor/na-scheidslijn en labels
     var divG = G(cam), divLine = Li(divG, 0, 0, 0, 0, '#FFFFFF', 8), tagNa = new Tag(divG, 'NA', 0, 0, K.mintDeep, '#FFFFFF'), tagVoor = new Tag(divG, 'VOOR', 0, 0, '#FFFFFF', K.rust);
     // pluspunten (schermruimte)
-    var chips = ['10 jaar garantie op de folie', 'Opgeruimd achtergelaten', 'Vaste prijs vooraf'].map(function (s, k) {
+    var chips = ['10 jaar garantie op de folie', 'Opgeruimd achtergelaten', 'Gratis kozijncheck erbij'].map(function (s, k) {
       var cg = G(g), w = 0, tx;
       var bgR = Rc(cg, 0, 0, 100, 62, 31, '#FFFFFF'); Ci(cg, 31, 31, 16, K.mintDeep);
       Pa(cg, 'M23.5 31l5.4 5.8l9.6 -11.4', 'none', { stroke: '#FFFFFF', 'stroke-width': 3.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });

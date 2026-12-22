@@ -1,27 +1,27 @@
 {
  "404": {
-  "datum": "2026-12-22",
-  "hash": "dde46e4b7b2a"
+  "datum": "2026-11-19",
+  "hash": "aeac159e431b"
  },
  "algemene-voorwaarden": {
   "datum": "2026-11-18",
   "hash": "e63445eb5ffb"
  },
  "contact": {
-  "datum": "2026-12-22",
-  "hash": "d79243874143"
+  "datum": "2026-11-26",
+  "hash": "b065619cecd3"
  },
  "dakkapel-kozijnen": {
-  "datum": "2026-12-22",
-  "hash": "666465eef583"
+  "datum": "2026-11-26",
+  "hash": "c70f08bf7281"
  },
  "index": {
   "datum": "2026-12-22",
-  "hash": "17f6e62bdc27"
+  "hash": "99f5686843e7"
  },
  "kosten": {
   "datum": "2026-12-22",
-  "hash": "8db12a75e97f"
+  "hash": "652e1b2636ee"
  },
  "kozijnmerken/index": {
   "datum": "2026-11-26",
@@ -29,11 +29,11 @@
  },
  "kunststof-kozijn-herstellen": {
   "datum": "2026-12-22",
-  "hash": "a35450479f9f"
+  "hash": "0dc776efe4f4"
  },
  "levensduur-kozijnfolie": {
   "datum": "2026-12-22",
-  "hash": "0c5fb788662a"
+  "hash": "d5b3a77d3f2c"
  },
  "max": {
   "datum": "2026-11-26",
@@ -41,15 +41,15 @@
  },
  "offerte": {
   "datum": "2026-12-22",
-  "hash": "a22effe0870b"
+  "hash": "5d24eff422c0"
  },
  "over-iwrap": {
   "datum": "2026-12-22",
-  "hash": "95c8cd3b11c0"
+  "hash": "9235385749c1"
  },
  "privacy": {
-  "datum": "2026-12-22",
-  "hash": "daae4236a944"
+  "datum": "2026-11-26",
+  "hash": "3291e9bb338c"
  },
  "rolluikkast-herstellen": {
   "datum": "2026-11-26",
@@ -60,27 +60,27 @@
   "hash": "aef46493d95c"
  },
  "veelgestelde-vragen": {
-  "datum": "2026-12-22",
-  "hash": "19a235ae1cb8"
+  "datum": "2026-11-26",
+  "hash": "d37db16d86ab"
  },
  "voor-kozijnbedrijven": {
-  "datum": "2026-12-22",
-  "hash": "4e794218fcbf"
+  "datum": "2026-11-26",
+  "hash": "02a8d9fb96fa"
  },
  "voorbeelden": {
-  "datum": "2026-12-22",
-  "hash": "3250808ef36b"
+  "datum": "2026-11-28",
+  "hash": "5ff9b47e6985"
  },
  "vve-en-woningcorporaties": {
   "datum": "2026-12-22",
-  "hash": "69892d6b0708"
+  "hash": "8b19313924cd"
  },
  "werkgebied": {
   "datum": "2026-12-22",
-  "hash": "8e2abefc07fd"
+  "hash": "3bc13f5cf0b3"
  },
  "werkwijze": {
   "datum": "2026-12-22",
-  "hash": "13be76936ebf"
+  "hash": "5481fe59258e"
  }
 }

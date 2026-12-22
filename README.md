@@ -206,7 +206,7 @@ css/film.css              De film (homepage en /werkwijze)
 css/doorsnede.css         De doorsnede en de vergelijking eronder
 css/iwrap-site.css        De kleine bewegingen, de kaart en het kozijn in 3D (zie Beweging)
 js/main.js                Menu, voor/na-schuif, scroll-animaties
-js/film.js                De film van 15 seconden op de homepage
+js/film.js                De film van 16 seconden op de homepage
 js/doorsnede.js           Speelt de doorsnede één keer af als hij in beeld komt
 js/iwrap-site.js          Kleine bewegingen die iets uitleggen, per pagina (zie Beweging)
 js/kozijn-3d.js           Het kozijn in 3D op de homepage; gebouwd uit beweging/3d kozijn/
@@ -648,7 +648,7 @@ site serveert. Deze opzet houdt de site snel en de reviews in je eigen beheer.
 
 ## De film op de homepage
 
-Een film van 15 seconden **in 3D**, met hetzelfde crème kozijn, dezelfde lucht en zon als de
+Een film van 16 seconden **in 3D**, met hetzelfde crème kozijn, dezelfde lucht en zon als de
 rest van de site. **Sinds 19 november 2026 draait hij om de aanvraag** (Max: "Ja, begin daarmee",
 na de review van de drie sites): dat is wat de site van een bezoeker vraagt, en de drie
 herstelstappen stonden al op zeven andere plekken. De hoofdstukken (tijden in `WBLOKKEN`):
@@ -657,13 +657,13 @@ herstelstappen stonden al op zeven andere plekken. De hoofdstukken (tijden in `W
 |---|---|---|
 | 0-2 | Zo begint het | Het verweerde kozijn van dichtbij, met twee ringen om de schade. Dezelfde kleur als nieuw, maar dof, gebarsten en loslatend (`WFOLIE`: wat meer stukjes die loslaten dan elders, zodat "voor" ook op een telefoon duidelijk anders is dan "na") |
 | 2-4,3 | Stap 1 · Foto | Een telefoon fotografeert **het hele kozijn** in de gevel (kader eromheen, "Het hele kozijn in beeld"), daarna een vinkje, zoals in het formulier |
-| 4,3-7 | Stap 2 · Aanstrepen | Het streepscherm van het formulier: "Streep aan wat er moet gebeuren", de stiften Kozijn en Draairaam of deur. Een vinger trekt geel over de linkerstijl en de onderdorpel, kiest rood en trekt een streep rond het draairaam, en tikt op Versturen: "Verstuurd". Kleuren, dikte en rand van de strepen zijn die van `js/aanstrepen.js` |
-| 7-9,6 | Stap 3 · Vaste prijs | De offerte met dezelfde aangestreepte foto, "Vaste totaalprijs", de werkzaamheden en "Totaal: Vast bedrag" (nooit een bedrag) |
-| 9,6-12,6 | Stap 4 · Het werk | Kort, in 3D: de oude folie eraf met warmte, een zachte overgang (`WDIP`; daarin gaan de lijmresten eraf en wordt alles vetvrij, het gereedschap daarvan laten we weg), dan de nieuwe folie met de rakel |
-| 12,6-13,6 | Klaar | Glans over de nieuwe folie, het label Na |
-| 13,6-15 | (eindkaart) | Logo, drie punten, het reviewcijfer en de knop naar de offerte (HTML) |
+| 4,3-8 | Stap 2 · Aanstrepen | Het streepscherm van het formulier: "Streep aan wat er moet gebeuren", de stiften Kozijn en Draairaam of deur. Een vinger trekt geel over de linkerstijl en de onderdorpel, kiest rood en trekt een streep rond het draairaam, en tikt op Versturen: "Verstuurd". Kleuren, dikte en rand van de strepen zijn die van `js/aanstrepen.js` |
+| 8-10,6 | Stap 3 · Vaste prijs | De offerte met dezelfde aangestreepte foto, "Vaste totaalprijs", de werkzaamheden en "Totaal: Vast bedrag" (nooit een bedrag) |
+| 10,6-13,6 | Stap 4 · Het werk | Kort, in 3D: de oude folie eraf met warmte, een zachte overgang (`WDIP`; daarin gaan de lijmresten eraf en wordt alles vetvrij, het gereedschap daarvan laten we weg), dan de nieuwe folie met de rakel |
+| 13,6-14,6 | Klaar | Glans over de nieuwe folie, het label Na |
+| 14,6-16 | (eindkaart) | Logo, drie punten, het reviewcijfer en de knop naar de offerte (HTML) |
 
-Op 22 december 2026 ging hij van 22 naar 15 seconden: de afspraakkaart (dag, monteur, busje) is
+Op 22 december 2026 ging hij van 22 naar 16 seconden: de afspraakkaart (dag, monteur, busje) is
 eruit, omdat die niets uitlegde wat de bezoeker moest weten, en de rest loopt iets vlotter.
 
 Het beeld tekent `js/kozijn-3d.js` (bron: `beweging/3d kozijn/src/g-werkwijze.js`; de tijden
