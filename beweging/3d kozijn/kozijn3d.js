@@ -2105,26 +2105,25 @@
     } else speel(0);
   }
 
-  /* ======================= De werkwijzefilm (homepage en /werkwijze) =======================
-     Sinds 19 november 2026 draait de film om de aanvraag: dat is wat iwrap.nl van een bezoeker
-     vraagt, en de drie herstelstappen stonden al op zeven andere plekken (de review van de drie
-     sites, akkoord van Max). Hetzelfde crème kozijn en dezelfde lucht als de rest van de site.
-     - Zo begint het (0-2,6): het verweerde kozijn van dichtbij: dezelfde kleur als nieuw, maar dof,
+  /* ======================= De werkwijzefilm (homepage) =======================
+     De film gaat over de aanvraag: dat is wat iwrap.nl van een bezoeker vraagt. Hetzelfde crème
+     kozijn en dezelfde lucht als de rest van de site. Sinds 22 december 2026 duurt hij 15 seconden
+     in plaats van 22: elk hoofdstuk is korter en de afspraakkaart is eruit (die staat in de klusfilm).
+     - Zo begint het (0-2): het verweerde kozijn van dichtbij: dezelfde kleur als nieuw, maar dof,
        gebarsten en loslatend. Twee ringen wijzen de schade aan.
-     - Foto (2,6-6,2): een telefoon fotografeert het HELE kozijn in de gevel, zoals het formulier vraagt.
-     - Aanstrepen (6,2-10): een vinger streept aan wat er moet gebeuren, zoals op het streepscherm van
+     - Foto (2-4,3): een telefoon fotografeert het HELE kozijn in de gevel, zoals het formulier vraagt.
+     - Aanstrepen (4,3-7): een vinger streept aan wat er moet gebeuren, zoals op het streepscherm van
        het formulier: geel voor het kozijn (de onderdorpel en de linkerstijl), rood voor het draairaam.
        Dan versturen.
-     - Vaste prijs (10-13,4): de offerte met dezelfde foto, de werkzaamheden en één totaalprijs.
-     - Afspraak (13,4-16): de dag, wie er komt en het mint busje.
-     - Het werk (16-19), in één kort shot: de oude folie eraf met warmte, een zachte overgang (daarin
+     - Vaste prijs (7-9,6): de offerte met dezelfde foto, de werkzaamheden en één totaalprijs.
+     - Het werk (9,6-12,6), in één kort shot: de oude folie eraf met warmte, een zachte overgang (daarin
        gaan de lijmresten eraf en wordt alles vetvrij), en de nieuwe folie erop met de rakel.
-     - Klaar (19-20,2): glans over de nieuwe folie; daarna de eindkaart (HTML).
+     - Klaar (12,6-13,6): glans over de nieuwe folie; daarna de eindkaart (HTML).
      De teksten links staan als HTML in src/film.html; js/film.js speelt de film af en laat ze op de
      tijden in WBLOKKEN zien. tekenWerkwijze(ctx, t, W, H, opties) tekent één beeld. */
-  var WDUUR = 22;
-  var WBLOKKEN = [0, 2.6, 6.2, 10.0, 13.4, 16.0, 19.0, 20.2];
-  var WR = 16.0;
+  var WDUUR = 15;
+  var WBLOKKEN = [0, 2.0, 4.3, 7.0, 9.6, 12.6, 13.6];
+  var WR = 9.6;
   // De zachte overgang in het werk: [begin, erin, vol, eruit]. Daarbinnen zijn krabben, schoonmaken en
   // ontvetten in een oogwenk klaar, zodat het werk kort blijft en toch klopt.
   var WDIP = [WR + 1.44, 0.2, 0.08, 0.28];
@@ -2139,17 +2138,16 @@
   };
   // De kaarten en de telefoon (2D, over het 3D-beeld)
   var WK = {
-    ring: [0.9, 1.2], ringUit: 2.35,
-    waasIn: 2.6, waasUit: 15.7,
-    telIn: 2.7, telUit: 10.02,
-    richt: 3.3, flits: 4.45,
-    streepIn: 6.1,
-    vinger: [6.3, 9.95],
-    geelDorpel: [6.6, 7.35], geelStijl: [7.4, 7.95],
-    tikRood: 8.2, rood: [8.45, 9.3],
-    tikStuur: 9.5, verstuurd: 9.62,
-    offIn: 10.38, offUit: 13.2,
-    affIn: 13.4, affUit: 15.65
+    ring: [0.5, 0.75], ringUit: 1.75,
+    waasIn: 1.95, waasUit: 9.3,
+    telIn: 2.0, telUit: 7.05,
+    richt: 2.45, flits: 3.3,
+    streepIn: 4.05,
+    vinger: [4.12, 6.8],
+    geelDorpel: [4.4, 4.9], geelStijl: [4.9, 5.3],
+    tikRood: 5.5, rood: [5.7, 6.2],
+    tikStuur: 6.35, verstuurd: 6.42,
+    offIn: 7.28, offUit: 9.3
   };
   // De folie van deze film: crème die verweert maar niet verkleurt (FOLIE.cremeZon), met wat meer stukjes
   // die loslaten, zodat "voor" ook op een telefoon duidelijk anders is dan "na".
@@ -2157,10 +2155,10 @@
   // [t, doel x, doel y, zoom, draaiing, kanteling, afstand, hoogte van het midden in beeld]
   var WCAM = [
     [0.0, 336, 60, 1.78, 46, 18, 820, 0.54],
-    [0.9, 318, 64, 1.66, 44, 17, 860, 0.55],
-    [2.7, 252, 112, 1.02, 38, 11, 1150, 0.62],
-    [9.0, 252, 112, 1.04, 36, 11, 1150, 0.62],
-    [15.5, 258, 104, 1.08, 35, 12, 1140, 0.61],
+    [0.7, 318, 64, 1.66, 44, 17, 860, 0.55],
+    [2.1, 252, 112, 1.02, 38, 11, 1150, 0.62],
+    [6.2, 252, 112, 1.04, 36, 11, 1150, 0.62],
+    [9.2, 258, 104, 1.08, 35, 12, 1140, 0.61],
     [WR + 0.45, 282, 84, 1.2, 37, 17, 1040, 0.57],
     [WR + 1.6, 262, 100, 1.14, 36, 16, 1080, 0.58],
     [WR + 2.5, 248, 112, 1.1, 35, 16, 1100, 0.58],
@@ -2189,50 +2187,7 @@
     ctx.beginPath(); ctx.moveTo(-r * 0.42, 0); ctx.lineTo(-r * 0.12, r * 0.3); ctx.lineTo(r * 0.45, -r * 0.32); ctx.stroke();
     ctx.restore();
   }
-  function regel(ctx, x, y, w, s) { ctx.fillStyle = "#e6e3dc"; rond(ctx, x, y, w, 11 * s, 5.5 * s); ctx.fill(); }
   function veer(p) { var c = 1.7; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); }
-  // Het mint busje van opzij, klein: voor de afspraakkaart
-  function busje(ctx, x, y, s) {
-    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-    ctx.fillStyle = "rgba(34,38,42,0.12)"; ctx.beginPath(); ctx.ellipse(60, 2, 62, 5, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = K.mint; ctx.beginPath();
-    ctx.moveTo(2, -10); ctx.lineTo(2, -52); ctx.quadraticCurveTo(2, -58, 8, -58); ctx.lineTo(86, -58);
-    ctx.quadraticCurveTo(93, -58, 97, -52); ctx.lineTo(112, -34); ctx.quadraticCurveTo(120, -32, 120, -24); ctx.lineTo(120, -12);
-    ctx.quadraticCurveTo(120, -8, 114, -8); ctx.lineTo(2, -8); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = K.inktZacht || "#3a4047"; ctx.beginPath(); ctx.moveTo(90, -52); ctx.lineTo(94, -52); ctx.lineTo(107, -36); ctx.lineTo(90, -36); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#ffffff"; ctx.font = "700 15px " + LETTERS; ctx.textBaseline = "middle"; ctx.fillText("iWrap", 22, -33);
-    [[26, -8], [94, -8]].forEach(function (w) {
-      ctx.fillStyle = K.inkt; ctx.beginPath(); ctx.arc(w[0], w[1], 10, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#cfd2d3"; ctx.beginPath(); ctx.arc(w[0], w[1], 4.5, 0, Math.PI * 2); ctx.fill();
-    });
-    ctx.restore();
-  }
-  // De monteur als rondje: mint shirt, donkere pet (zoals in de klusfilm)
-  function monteur(ctx, x, y, r) {
-    ctx.save();
-    ctx.fillStyle = "#eef6f3"; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.clip();
-    ctx.fillStyle = K.mint; ctx.beginPath(); ctx.ellipse(x, y + r * 0.95, r * 0.72, r * 0.55, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#e9c6a5"; ctx.beginPath(); ctx.arc(x, y - r * 0.12, r * 0.33, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = K.inkt; ctx.beginPath(); ctx.arc(x, y - r * 0.22, r * 0.35, Math.PI, 0); ctx.fill();
-    ctx.fillRect(x - r * 0.05, y - r * 0.26, r * 0.5, r * 0.09);
-    ctx.restore();
-  }
-  function kalender(ctx, x, y, w, s, a) {
-    var h = w * 0.92, r = 10 * s;
-    ctx.fillStyle = "#ffffff"; rond(ctx, x, y, w, h, r); ctx.fill();
-    ctx.strokeStyle = "#e3e1db"; ctx.lineWidth = 2 * s; rond(ctx, x, y, w, h, r); ctx.stroke();
-    ctx.save(); rond(ctx, x, y, w, h, r); ctx.clip(); ctx.fillStyle = K.mint; ctx.fillRect(x, y, w, h * 0.28); ctx.restore();
-    ctx.fillStyle = K.inkt; [0.3, 0.7].forEach(function (f) { rond(ctx, x + w * f - 3 * s, y - 6 * s, 6 * s, 14 * s, 3 * s); ctx.fill(); });
-    // een raster van dagen, één dag mint omcirkeld (geen datum: het gaat om "je weet het vooraf")
-    for (var i = 0; i < 3; i++) for (var j = 0; j < 4; j++) {
-      var cx = x + w * (0.2 + j * 0.2), cy = y + h * (0.47 + i * 0.18);
-      ctx.fillStyle = (i === 1 && j === 2) ? K.mintDiep : "#d9d6cf";
-      ctx.beginPath(); ctx.arc(cx, cy, (i === 1 && j === 2 ? 5.5 : 3.6) * s, 0, Math.PI * 2); ctx.fill();
-    }
-    if (a > 0) { ctx.strokeStyle = K.mintDiep; ctx.lineWidth = 2.6 * s; ctx.beginPath(); ctx.arc(x + w * 0.6, y + h * 0.65, 11 * s, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * a); ctx.stroke(); }
-  }
-
   /* De foto voor de aanvraag: het HELE kozijn in de gevel, recht van voren, staand (3:4, zoals een
      telefoonfoto). Een vast raam links en een draairaam rechts, crème met houtnerf, verweerd in
      dezelfde kleur. fotoMaten geeft de maten, zodat de vinger precies over de strepen gaat. */
@@ -2525,7 +2480,7 @@
     // de werkzaamheden, een voor een met een vinkje
     var regels = ["Onderdorpel en stijlen", "Draairaam rondom", "Inclusief voorrijden en materiaal"];
     regels.forEach(function (r, i) {
-      var ra = fase(t, WK.offIn + 0.55 + i * 0.28, 0.3), ry = fy + fh + 54 * s + i * 50 * s;
+      var ra = fase(t, WK.offIn + 0.4 + i * 0.18, 0.3), ry = fy + fh + 54 * s + i * 50 * s;
       if (ra <= 0) return;
       ctx.save(); ctx.globalAlpha = ra;
       vinkje(ctx, ox + 50 * s, ry - 7 * s, 15 * s, veer(ra));
@@ -2533,7 +2488,7 @@
       ctx.restore();
     });
     // de totaalprijs
-    var ta = fase(t, WK.offIn + 1.5, 0.35);
+    var ta = fase(t, WK.offIn + 1.0, 0.3);
     ctx.fillStyle = "#e3e1db"; ctx.fillRect(ox + 34 * s, oy + oh - 96 * s, ow - 68 * s, 2 * s);
     ctx.save(); ctx.globalAlpha = ta;
     tekstPas(ctx, "Totaal", ox + 34 * s, oy + oh - 42 * s, 26 * s, "700", K.inkt);
@@ -2542,27 +2497,7 @@
     ctx.fillStyle = K.inkt; rond(ctx, ppx, ppy, pw, ph, ph / 2); ctx.fill();
     tekstPas(ctx, "Vast bedrag", ppx + pw / 2, ppy + ph / 2 + 6.5 * s, 18 * s, "700", "#ffffff", 0, "center");
     ctx.restore();
-    vinkje(ctx, ox + ow - 34 * s - pw - 34 * s, oy + oh - 49 * s, 20 * s, veer(fase(t, WK.offIn + 1.85, 0.35)) * fase(t, WK.offIn + 1.85, 0.01));
-  }
-
-  /* De afspraak: kalender met de dag, de monteur, en het busje dat aan komt rijden ---------- */
-  function afspraakKaart(ctx, t, W, H, s) {
-    var aIn = E.uit(fase(t, WK.affIn, 0.5)), aUit = E.in_(fase(t, WK.affUit, 0.45));
-    if (aIn <= 0 || aUit >= 1) return;
-    var aw = 470 * s, ah = 350 * s, ax = W * 0.5 - aw / 2 + (1 - aIn) * W * 0.9 + aUit * W * 0.9, ay = H * 0.5 - ah / 2;
-    schaduwKaart(ctx, ax, ay, aw, ah, 26 * s, s);
-    ctx.fillStyle = "#ffffff"; rond(ctx, ax, ay, aw, ah, 26 * s); ctx.fill();
-    ctx.fillStyle = K.inkt; ctx.font = "700 " + (34 * s).toFixed(1) + "px " + LETTERS; ctx.textBaseline = "alphabetic";
-    ctx.fillText("Afspraak", ax + 34 * s, ay + 62 * s);
-    vinkje(ctx, ax + aw - 58 * s, ay + 52 * s, 21 * s, veer(fase(t, WK.affIn + 0.85, 0.35)) * fase(t, WK.affIn + 0.85, 0.01));
-    kalender(ctx, ax + 34 * s, ay + 96 * s, 126 * s, s, fase(t, WK.affIn + 0.4, 0.4));
-    monteur(ctx, ax + 246 * s, ay + 152 * s, 48 * s);
-    regel(ctx, ax + 314 * s, ay + 128 * s, 120 * s, s); regel(ctx, ax + 314 * s, ay + 158 * s, 86 * s, s);
-    var rit = E.uit(fase(t, WK.affIn + 0.5, 0.9));
-    ctx.save(); rond(ctx, ax, ay, aw, ah, 26 * s); ctx.clip();
-    ctx.fillStyle = "#f1efea"; ctx.fillRect(ax, ay + ah - 64 * s, aw, 64 * s);
-    busje(ctx, ax - 150 * s + rit * (aw * 0.5 + 64 * s), ay + ah - 22 * s, 0.92 * s);
-    ctx.restore();
+    vinkje(ctx, ox + ow - 34 * s - pw - 34 * s, oy + oh - 49 * s, 20 * s, veer(fase(t, WK.offIn + 1.2, 0.3)) * fase(t, WK.offIn + 1.2, 0.01));
   }
 
   /* De 2D-laag over het 3D-beeld ---------------------------------------------------------- */
@@ -2585,17 +2520,26 @@
     if (waas > 0.01) { ctx.fillStyle = "rgba(247,246,243," + (0.62 * waas).toFixed(3) + ")"; ctx.fillRect(0, 0, W, H); }
     telefoon(ctx, t, W, H, s);
     offerteKaart(ctx, t, W, H, s);
-    afspraakKaart(ctx, t, W, H, s);
     // de zachte overgang in het werk (zie WDIP)
     var dip = Math.min(fase(t, WDIP[0], WDIP[1]), 1 - fase(t, WDIP[0] + WDIP[1] + WDIP[2], WDIP[3]));
     // nooit helemaal wit: het kozijn blijft er zacht doorheen te zien, als een overgang en niet als een flits
     if (dip > 0.001) { ctx.fillStyle = "rgba(247,246,243," + (0.9 * E.zacht(dip)).toFixed(3) + ")"; ctx.fillRect(0, 0, W, H); }
   }
 
+  /* De film duurt een seconde langer dan het verhaal hierboven: het aanstrepen loopt iets rustiger,
+     zodat de zin ernaast te lezen is. filmTijd: van filmtijd naar verhaaltijd; WFILM: wat de speler ziet. */
+  var WRUST = 1;
+  function filmTijd(t) {
+    var a = WBLOKKEN[2], b = WBLOKKEN[3];
+    if (t <= a) return t;
+    return t < b + WRUST ? a + (t - a) * (b - a) / (b - a + WRUST) : t - WRUST;
+  }
+  var WFILM = { duur: WDUUR + WRUST, blokken: WBLOKKEN.map(function (t, i) { return i > 2 ? t + WRUST : t; }) };
+
   function tekenWerkwijze(ctx, t, W, H, opties) {
     opties = opties || {};
     gebruik(WERK_VERHAAL);
-    t = klem(t, 0, WDUUR);
+    t = klem(filmTijd(t), 0, WDUUR);
     var st = staat(t), c = maakCamera(camVoorWerk(t), W, H), z = zonesVoor(st), boven = [];
     // de zon staat in de ochtend linksboven en schuift rustig een stukje op
     var L = zonLicht(t, W, H, 1, { s: mix(0.27, 0.36, t / WDUUR) });
@@ -2737,14 +2681,24 @@
     } else speel(0);
   }
   function start() {
-    Array.prototype.forEach.call(document.querySelectorAll("[data-kozijn-zon]"), zonSpeler);
+    // De motor starten kost een telefoon merkbaar rekentijd: pas doen als de animatie bijna in beeld is.
+    // Tot dan staat de poster er.
+    Array.prototype.forEach.call(document.querySelectorAll("[data-kozijn-zon]"), function (fig) {
+      if (!window.IntersectionObserver) { zonSpeler(fig); return; }
+      var kijker = new IntersectionObserver(function (es) {
+        if (!es.some(function (e) { return e.isIntersecting; })) return;
+        kijker.disconnect();
+        zonSpeler(fig);
+      }, { rootMargin: "500px 0px" });
+      kijker.observe(fig);
+    });
     Array.prototype.forEach.call(document.querySelectorAll("[data-kozijn-3d]"), speler);
   }
   if (typeof document !== "undefined") {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   }
 
-  window.iwrapKozijnWerkwijze = { teken: tekenWerkwijze, duur: WDUUR, blokken: WBLOKKEN, kan: function () { return !!motorStart(1536); } };
+  window.iwrapKozijnWerkwijze = { teken: tekenWerkwijze, duur: WFILM.duur, blokken: WFILM.blokken, kan: function () { return !!motorStart(1536); } };
   window.iwrapKozijnZon = { teken: tekenZon, duur: ZDUUR, stappen: ZSTAPPEN, zinnen: ZZINNEN, jaren: tellerJaren };
   window.iwrapKozijn3D = {
     teken: teken, duur: DUUR, stappen: STAPPEN, zinnen: ZINNEN, start: start,

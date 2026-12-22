@@ -102,6 +102,12 @@ def aanvragen_testen():
                                                          "breedte": "120", "hoogte": "140"}],
                                            "gegevens": GEGEVENS}, ip="127.0.0.2")
     klopt(r["status"] == 201, "2e verdieping of hoger is een geldige plek; onbekende keuzes worden genegeerd")
+    # Een lijst of object waar tekst hoort: netjes geweigerd, geen storing (500).
+    for raar in ([], {}, [[]], 1, None):
+        antw = verzoek("POST", "/api/aanvragen", {"manier": "maten", "klant": raar, "zijde": raar,
+                                               "kozijnen": [{"waar": raar, "kant": raar, "regels": raar}],
+                                               "gegevens": GEGEVENS}, ip="127.0.0.3")
+        klopt(antw["status"] == 422, "verkeerd soort invoer (%r) wordt geweigerd" % (raar,))
     a = aanvragen.haal(r["json"]["id"])
     klopt(a["kleur_nu"] == "" and a["klant"] == "particulier" and a["kozijnen"][0]["kant"] == "",
           "een onbekende kleur, klant of kant valt terug op leeg of particulier")
@@ -279,7 +285,7 @@ def reviews_testen():
         klopt("Boze Klant" not in namen and "Kort" not in namen, "slechte en lege reviews komen niet op de site")
         klopt(len(namen) == reviews.MAX_KAARTEN, "aangevuld met reviews uit reviews.json")
         verzoek("GET", "/api/reviews")
-        klopt(len(aanroepen) == 1, "Google wordt maar een keer per zes uur gevraagd")
+        klopt(len(aanroepen) == 1, "Google wordt maar een keer per drie uur gevraagd")
 
         def plat(*a, **k):
             raise reviews.urllib.error.URLError("plat")

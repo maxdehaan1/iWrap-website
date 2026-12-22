@@ -204,12 +204,11 @@ css/rapport.css           Het rapport en de kozijncheck-pagina
 css/max.css               De Max-modus
 css/film.css              De film (homepage en /werkwijze)
 css/doorsnede.css         De doorsnede en de vergelijking eronder
-css/iwrap-site.css        De kleine bewegingen, de scènes en het kozijn in 3D (zie Beweging)
+css/iwrap-site.css        De kleine bewegingen, de kaart en het kozijn in 3D (zie Beweging)
 js/main.js                Menu, voor/na-schuif, scroll-animaties
-js/film.js                De film van 15 seconden op de homepage
+js/film.js                De film van 16 seconden op de homepage
 js/doorsnede.js           Speelt de doorsnede één keer af als hij in beeld komt
 js/iwrap-site.js          Kleine bewegingen die iets uitleggen, per pagina (zie Beweging)
-js/iwrap-animaties.js     De motor van de uitlegscènes; gebouwd uit beweging/, niet met de hand
 js/kozijn-3d.js           Het kozijn in 3D op de homepage; gebouwd uit beweging/3d kozijn/
 js/offerte.js             Het stappenformulier
 js/fotos.js               Foto's verkleinen op de telefoon en bewaren in de browser
@@ -601,7 +600,7 @@ Eén bron, live op alle vier de sites.
   hier nooit op stuk.
 - **`/api/reviews`** (`backend/reviews.py`) is de live stand. Met `GOOGLE_PLACES_API_KEY`
   in Vercel haalt hij cijfer, aantal en de nieuwste reviews rechtstreeks bij Google,
-  hooguit eens per zes uur. `js/main.js` zet die stand in elk cijfer op de pagina
+  hooguit eens per drie uur. `js/main.js` zet die stand in elk cijfer op de pagina
   (`[data-rv]`) en zet nieuwe reviews vooraan in de reviewstrook. kozijnwrap.nl,
   houtnerffolie.nl en kozijnhorren.nl halen hetzelfde adres op.
 
@@ -622,7 +621,8 @@ jaartal in de build van kozijnwrap.nl en kozijnhorren.nl; op houtnerffolie.nl st
 2014").
 
 Alleen reviews met vier of vijf sterren en een echte tekst (40+ tekens) komen in de rij.
-Het cijfer en het aantal zijn altijd de echte.
+Dat staat er sinds 22 december 2026 ook bij ("een selectie van vier en vijf sterren"): wie
+reviews uitkiest, moet dat zeggen. Het cijfer en het aantal zijn altijd de echte.
 
 **De sleutel aanmaken** (eenmalig, een kwartiertje):
 
@@ -640,7 +640,7 @@ Het cijfer en het aantal zijn altijd de echte.
    Max-modus laat het ook zien.
 
 Google laat van deze aanvragen ongeveer 1.000 per maand gratis; de site doet er hooguit
-zo'n 120. Kijk bij het aanmaken even of dat nog klopt.
+zo'n 250. Kijk bij het aanmaken even of dat nog klopt.
 
 **Waarom niet de Trustindex-widget?** Die draait op je huidige site en is wél live, maar
 het is een extern script dat de pagina vertraagt en dat verdwijnt zodra iwrap.nl deze
@@ -648,21 +648,23 @@ site serveert. Deze opzet houdt de site snel en de reviews in je eigen beheer.
 
 ## De film op de homepage
 
-Een film van 22 seconden **in 3D**, met hetzelfde crème kozijn, dezelfde lucht en zon als de
+Een film van 16 seconden **in 3D**, met hetzelfde crème kozijn, dezelfde lucht en zon als de
 rest van de site. **Sinds 19 november 2026 draait hij om de aanvraag** (Max: "Ja, begin daarmee",
 na de review van de drie sites): dat is wat de site van een bezoeker vraagt, en de drie
 herstelstappen stonden al op zeven andere plekken. De hoofdstukken (tijden in `WBLOKKEN`):
 
 | Tijd | Links in beeld | In het beeld |
 |---|---|---|
-| 0-2,6 | Zo begint het | Het verweerde kozijn van dichtbij, met twee ringen om de schade. Dezelfde kleur als nieuw, maar dof, gebarsten en loslatend (`WFOLIE`: wat meer stukjes die loslaten dan elders, zodat "voor" ook op een telefoon duidelijk anders is dan "na") |
-| 2,6-6,2 | Stap 1 · Foto | Een telefoon fotografeert **het hele kozijn** in de gevel (kader eromheen, "Het hele kozijn in beeld"), daarna "Het hele kozijn" met een vinkje, zoals in het formulier |
-| 6,2-10 | Stap 2 · Aanstrepen | Het streepscherm van het formulier: "Streep aan wat er moet gebeuren", de stiften Kozijn en Draairaam of deur. Een vinger trekt geel over de linkerstijl en de onderdorpel, kiest rood en trekt een streep rond het draairaam, en tikt op Versturen: "Verstuurd". Kleuren, dikte en rand van de strepen zijn die van `js/aanstrepen.js` |
-| 10-13,4 | Stap 3 · Vaste prijs | De offerte met dezelfde aangestreepte foto, "Vaste totaalprijs", de werkzaamheden en "Totaal: Vast bedrag" (nooit een bedrag) |
-| 13,4-16 | Stap 4 · Afspraak | De dag, wie er komt en het mint busje |
-| 16-19 | Stap 5 · Het werk | Kort, in 3D: de oude folie eraf met warmte, een zachte overgang (`WDIP`; daarin gaan de lijmresten eraf en wordt alles vetvrij, het gereedschap daarvan laten we weg), dan de nieuwe folie met de rakel |
-| 19-20,2 | Klaar | Glans over de nieuwe folie, het label Na |
-| 20,2-22 | (eindkaart) | Logo, drie punten, het reviewcijfer en de knop naar de offerte (HTML) |
+| 0-2 | Zo begint het | Het verweerde kozijn van dichtbij, met twee ringen om de schade. Dezelfde kleur als nieuw, maar dof, gebarsten en loslatend (`WFOLIE`: wat meer stukjes die loslaten dan elders, zodat "voor" ook op een telefoon duidelijk anders is dan "na") |
+| 2-4,3 | Stap 1 · Foto | Een telefoon fotografeert **het hele kozijn** in de gevel (kader eromheen, "Het hele kozijn in beeld"), daarna een vinkje, zoals in het formulier |
+| 4,3-8 | Stap 2 · Aanstrepen | Het streepscherm van het formulier: "Streep aan wat er moet gebeuren", de stiften Kozijn en Draairaam of deur. Een vinger trekt geel over de linkerstijl en de onderdorpel, kiest rood en trekt een streep rond het draairaam, en tikt op Versturen: "Verstuurd". Kleuren, dikte en rand van de strepen zijn die van `js/aanstrepen.js` |
+| 8-10,6 | Stap 3 · Vaste prijs | De offerte met dezelfde aangestreepte foto, "Vaste totaalprijs", de werkzaamheden en "Totaal: Vast bedrag" (nooit een bedrag) |
+| 10,6-13,6 | Stap 4 · Het werk | Kort, in 3D: de oude folie eraf met warmte, een zachte overgang (`WDIP`; daarin gaan de lijmresten eraf en wordt alles vetvrij, het gereedschap daarvan laten we weg), dan de nieuwe folie met de rakel |
+| 13,6-14,6 | Klaar | Glans over de nieuwe folie, het label Na |
+| 14,6-16 | (eindkaart) | Logo, drie punten, het reviewcijfer en de knop naar de offerte (HTML) |
+
+Op 22 december 2026 ging hij van 22 naar 16 seconden: de afspraakkaart (dag, monteur, busje) is
+eruit, omdat die niets uitlegde wat de bezoeker moest weten, en de rest loopt iets vlotter.
 
 Het beeld tekent `js/kozijn-3d.js` (bron: `beweging/3d kozijn/src/g-werkwijze.js`; de tijden
 van de telefoon en de kaarten staan in `WK`, die van het werk in `WT`); `js/film.js` speelt hem
@@ -674,16 +676,16 @@ telefoon "minder beweging" aan heeft staan, ziet meteen het eindbeeld met een af
 
 **Waar hij staat.** Op de homepage in het donkere werkwijzeblok, en dat blok staat bewust
 direct onder de hero: eerst het resultaat (de voor/na-schuif), meteen daarna hoe het gaat.
-Daarnaast bovenaan `/werkwijze`, als samenvatting vóór de zes stappen. Op beide plekken
-via `{{film}}` in de bron; build.py zet daar `src/film.html` neer. Elders erbij zetten is
+Op `/werkwijze` staat sinds 22 december 2026 de klusfilm (zie verderop): twee keer dezelfde
+film voegde niets toe. Hij komt op de pagina via `{{film}}` in de bron; build.py zet daar
+`src/film.html` neer. Elders erbij zetten is
 dus één regel `{{film}}` plus `"film"` in de css- en js-lijst van die pagina (hij kan maar
 één keer per pagina).
 
 - **Teksten** staan in `src/film.html`, als blokken in `.film-tekst`.
 - **Tijden** (wanneer welk blok komt) staan in `WBLOKKEN` in `g-werkwijze.js`. Het laatste blok
   is de eindkaart, het blok ervoor "Klaar" (daar komt het label Na); `film.js` rekent vanaf het
-  eind, dus een hoofdstuk erbij of eraf kan zonder `film.js` aan te passen. Kaartjes onder de
-  film (`data-film-van`/`data-film-tot`, `js/iwrap-site.js` onderdeel 3) staan er nu niet.
+  eind, dus een hoofdstuk erbij of eraf kan zonder `film.js` aan te passen. 
 - **Het beeld** tekent `js/kozijn-3d.js` live, in WebGL. Alles is een functie van de tijd:
   `teken(t)`. Er zit dus geen videobestand op de site.
 
@@ -700,7 +702,10 @@ blijft in de video een seconde langer staan), zonder geluid. Het script gebruikt
 Google Chrome en start zelf een server op poort 8011. Met `node opname.mjs --beelden 0,8,15`
 krijg je losse PNG's in `video/beelden/` om een moment te bekijken.
 
-## 25 jaar zon: bij "Waarom herstellen werkt" op de homepage
+## 25 jaar zon: op /levensduur-kozijnfolie
+
+(Tot 22 december 2026 op de homepage. Daar stonden twee 3D-animaties onder elkaar; deze hoort bij de
+vraag hoe lang folie meegaat.)
 
 Een animatie van een **nieuw crème kozijn** (houtnerffolie, zijdeglans) waar **25 jaar zon**
 overheen gaat. Tot 17 november 2026 was dit de hero; nu staat hij in het blok "Waarom herstellen
@@ -735,7 +740,7 @@ herstelde kozijn staan. Idee van Max (16 november 2026).
   Met "minder beweging" aan staat hij meteen op het herstelde kozijn en tonen de knoppen een
   stilstaand beeld.
 - De echte voor/na-schuif ("heel belangrijke verkoopfoto", Max) staat sinds 17 november 2026 weer
-  in de hero; deze animatie staat bij "Waarom herstellen werkt".
+  in de hero.
 - De video om te delen (vierkant, 1080×1080, met teller en ondertitels in beeld) is
   `video/iwrap-25-jaar-zon.mp4`, gemaakt met
   `python3 render_video.py '[{"src": "kozijn3d.js", "obj": "iwrapKozijnZon", "w": 1080, "h": 1080, "video": 1, "uit": "<pad>.mp4", "bitrate": 9000000, "samples": 4}]'`
@@ -743,8 +748,7 @@ herstelde kozijn staan. Idee van Max (16 november 2026).
 
 ## Het kozijn in 3D, de doorsnede en de vergelijking
 
-**Let op:** dit 3D-kozijn (`iwrapKozijn3D`) staat sinds 17 november 2026 niet meer op de homepage; in
-het blok "Waarom herstellen werkt" staat nu 25 jaar zon. De beschrijving hieronder geldt voor het
+**Let op:** dit 3D-kozijn (`iwrapKozijn3D`) staat sinds 17 november 2026 niet meer op de homepage. De beschrijving hieronder geldt voor het
 bestand en de video's. **Op de homepage** (blok "Waarom herstellen werkt") stond een hoek van een crème kozijn in
 3D (dezelfde motor als de hero hierboven): eerst de verweerde folie, dan de lagen (folie, lijmlaag, kunststof profiel) en dan de
 drie vaste stappen: toplaag eraf met warmte, lijmresten eraf met de krabber en vetvrij met
@@ -774,32 +778,31 @@ Daarnaast heeft `/dakkapel-kozijnen` een getekende illustratie bij "Hoe we erbij
 komen" (valbeveiliging, ladder of steiger, een paar pannen eraf), en heeft elk donker
 afsluitblok (`.slot.met-beeld`) rechts een echte werkfoto met het reviewcijfer erop.
 
-## De klusfilm op /over-iwrap
+## De klusfilm op /werkwijze
 
-Bovenaan **Over iWrap** staat de klusfilm: *van aanvraag tot afgeleverd kozijn*, 56
-seconden. Iemand ergens in Nederland stuurt een foto en krijgt een vaste prijs, het mint
-busje rijdt vanuit Hilversum naar de klant, er komt één monteur (zo gaat het bij iWrap; Max,
-15 november 2026), de steiger gaat op, en dan de drie vaste stappen
-van dichtbij (hetzelfde 3D-kozijn als op de homepage), tot de oplevering en de eindkaart.
-Als de film is afgelopen, schuift onderin een balk omhoog met de knop naar de offerte
-(`js/iwrap-site.js`, onderdeel 7). Hij verving de werkdag-video (wit busje, "eerst een
-bakje koffie").
+Bovenaan **Werkwijze** staat de klusfilm: *van aanvraag tot afgeleverd kozijn*, 30 seconden
+(v5, 22 december 2026; v4 duurde 56 seconden en stond op Over iWrap). Iemand ergens in
+Nederland stuurt een foto en krijgt een vaste prijs, er komt één monteur (zo gaat het bij
+iWrap; Max, 15 november 2026), en dan de drie vaste stappen van dichtbij, tot de oplevering en
+de eindkaart. De korte versie is `SC.klusKort` in `beweging/src/film2.src.js` (`TEMPO` bepaalt
+hoe snel elk stuk loopt). Als de film is afgelopen, schuift onderin een balk omhoog met de
+knop naar de offerte (`js/iwrap-site.js`, onderdeel 7).
 
 - **Ondertitels als tekst.** De versie op de site heeft geen ondertitels in het beeld: die
   waren op een telefoon zo'n 7 pixels hoog. Ze staan nu als tekst onder de video
   (`<p class="video-zin" data-ondertitels='[[van, tot, "tekst"], …]'>` in
-  `src/pages/over-iwrap.html`); `main.js` zet de juiste zin neer terwijl de film speelt. De
+  `src/pages/werkwijze.html`); `main.js` zet de juiste zin neer terwijl de film speelt. De
   tijden komen uit de film zelf (`captions` in `beweging/src/film.src.js` en `film2.src.js`):
   verander je daar een zin of een tijd, pas hem dan ook in de pagina aan.
-- Het bestand is `media/iwrap-klusfilm-v4.mp4` (1280×720, ongeveer 1,3 MB), de poster
-  `images/klusfilm-poster-v4.jpg` (seconde 45: de oplevering). Sinds v4 (16 november 2026)
+- Het bestand is `media/iwrap-klusfilm-v5.mp4` (1280×720), de poster
+  `images/klusfilm-poster-v5.jpg` (de oplevering). Sinds v4 (16 november 2026)
   staat het close-up van het werk buiten, zoals de hero: blauwe lucht en crème die niet verkleurt. Ze hebben een versienummer
   omdat `/media/` dertig dagen en `/images/` een jaar gecachet worden: een nieuwe versie
   krijgt dus een nieuwe naam. Gerenderd zonder ondertitels met
-  `python3 tools/render.py '[{"scene":"klus","opts":{"ondertitels":false},"w":1920,"h":1080,"out":"<uit>.mp4","codec":"h264","samples":4}]'`
+  `python3 tools/render.py '[{"scene":"klusKort","opts":{"ondertitels":false},"w":1920,"h":1080,"out":"<uit>.mp4","codec":"h264","samples":4}]'`
   (in `beweging/`, na `python3 tools/build.py`; ruim 7 minuten) en verkleind met
   `video/node_modules/ffmpeg-static/ffmpeg -i <uit>.mp4 -vf scale=1280:-2 -c:v libx264
-  -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart -an media/iwrap-klusfilm-v4.mp4`.
+  -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart -an media/iwrap-klusfilm-v5.mp4`.
   De versie mét ondertitels in beeld, om te delen via WhatsApp of mail, staat in
   `~/Documents/iWrap/iWrap in beweging/3 - Video's/Liggend 16x9/`.
 - Hij laadt pas als hij in beeld komt (`preload="none"`), speelt dan zonder geluid af,
@@ -963,19 +966,18 @@ niet in (geen glans op knoppen, geen tellers die optellen, geen paginawissel).
   hebben (de js-lijst in de bron van de pagina). Onderdeel 1, het logo, is vervangen door
   de CSS hierboven; de nummers van de rest zijn gebleven zoals in het pakket:
   2. de eerste voor/na-schuif gaat één keer zelf heen en weer (homepage, voorbeelden);
-  3. de kaartjes onder de film lopen mee (homepage);
   4. offerte: een vinkje per stap, de lader tijdens het versturen en het bedankt-moment;
   5. een ring om de schade op de klachtfoto's (homepage; de plekken staan in `PLEK`, of
      zet `data-ring="x y r"` op een kaart);
   6. de dakkapel-tekening speelt na wat het lijstje eronder zegt;
-  7. na de klusfilm de knop naar de offerte (/over-iwrap);
+  7. na de klusfilm de knop naar de offerte (/werkwijze);
   8. het voorbeeld op het tekenblad tekent zichzelf (op papier verandert niets);
   9. op Contact krijgt de rij van vandaag een label (in het weekend een zin eronder);
   10. op Kozijnmerken: drie kunststof profielen krijgen folie, een aluminium schil niet.
-- **Uitlegscènes** op Werkgebied (een rit per regio), Kozijncheck (vergrootglas en
-  stoplichtrapport), Kosten (herstellen of vervangen), Offerte (foto, strepen, vaste prijs)
-  en de VvE-pagina (blok voor blok): een `<div class="iw-scene" data-iwrap="...">`, die
-  `js/iwrap-animaties.js` zelf tekent. Die motor (60 kB) laadt alleen op die vijf pagina's.
+- **Geen uitlegscènes meer.** Tot 22 december 2026 stonden er getekende scènes op Werkgebied,
+  Kosten, Offerte en de VvE-pagina, met een eigen motor van 184 kB. Die herhaalden wat er al
+  stond en vertraagden de pagina. Op Werkgebied staat nu een stilstaande kaart (`{{kaart}}`)
+  met plaatsen die ook echt op die pagina genoemd worden.
 
 ### De bron van de animaties: `beweging/`
 
@@ -984,9 +986,10 @@ De logo-animaties, de scènes, de klusfilm, het 3D-kozijn en alle video's komen 
 "iWrap in beweging"; zie `beweging/LEES MIJ.txt`). Die map gaat niet online. Het hele
 pakket, met de video's (283 MB) en de logoset, staat in `~/Documents/iWrap/iWrap in beweging/`.
 
-- **Een scène of het logo aanpassen:** verander `beweging/src/` en draai
-  `cd beweging && python3 tools/build.py && cp dist/iwrap-film.js ../js/iwrap-animaties.js`,
-  daarna `python3 build.py`.
+- **De klusfilm, een scène of het logo aanpassen:** verander `beweging/src/` en draai
+  `cd beweging && python3 tools/build.py`. Dat is alleen nog om video's te renderen: de site
+  zelf laadt deze motor sinds 22 december 2026 niet meer.
+- **De kaart van het werkgebied:** `python3 beweging/tools/kaart.py` maakt `src/kaart.html`.
 - **Het 3D-kozijn aanpassen:** verander `beweging/3d kozijn/src/` en draai
   `cd "beweging/3d kozijn" && python3 bouw.py && cp kozijn3d.js ../../js/kozijn-3d.js`.
   Maak dan ook het begin- en eindbeeld opnieuw (`poster.py`, zie de LEES MIJ daar).

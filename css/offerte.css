@@ -278,6 +278,7 @@
 /* Bedankt ----------------------------------------------------------------- */
 
 .bedankt{text-align:center;padding:clamp(34px,5vw,60px) clamp(22px,3vw,40px);}
+.bedankt h2:focus{outline:none;}
 .bedankt .vink{
   width:64px;height:64px;border-radius:50%;margin:0 auto 22px;background:var(--mint);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='none' stroke='%2322262a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
@@ -682,8 +683,3 @@ html.streep-open,html.streep-open body{overflow:hidden;}
 .manier-tekst{display:contents;}
 @media (min-width:821px){ .manier-breed .manier-tekst{display:flex;} }
 .complex .veld{margin-bottom:18px;}
-
-/* Op een telefoon staat het formulier zo hoger in beeld: de animatie boven het formulier
-   (foto, strepen, versturen, vaste prijs) zegt hetzelfde als de vier kaarten in stap 1.
-   Op een groter scherm blijft hij staan. (Audit 17 november, F4.) */
-@media (max-width:820px){ .iw-scene[data-iwrap="aanvraag"]{display:none;} }

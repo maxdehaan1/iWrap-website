@@ -3,8 +3,8 @@
   "description": "Folie op een kunststof kozijn is na 15 tot 25 jaar versleten, het profiel gaat 50 tot 75 jaar mee. Waar dat van afhangt, en hoe lang nieuwe folie meegaat.",
   "ogtitle": "Hoe lang gaat kozijnfolie mee?",
   "bodyclass": "tekstpagina",
-  "css": ["content", "home"],
-  "js": ["main"],
+  "css": ["content", "home", "iwrap-site"],
+  "js": ["main", "kozijn-3d"],
   "prioriteit": "0.7",
   "kruimels": [["Levensduur van kozijnfolie", "/levensduur-kozijnfolie"]],
   "faq": [
@@ -59,6 +59,24 @@
       <p>De warmte werkt mee. Kunststof en folie zetten net iets anders uit en krimpen
       weer, duizenden keren per jaar. Op het vlakke midden van een profiel merk je daar
       niets van; op een hoek of een naad, waar de folie strak is omgezet, wel.</p>
+
+      <!-- 25 jaar zon (js/kozijn-3d.js, opmaak in css/iwrap-site.css onderdeel 13): een nieuw kozijn, 25 jaar
+           zon die de folie laat verweren, en dan ons herstel. Speelt één keer. De poster is het beginbeeld. -->
+      <figure class="kozijn-3d k3d-zon" data-kozijn-zon>
+        <div class="k3d-beeld">
+          <x-beeld src="kozijn-zon-creme" class="kz-poster" sizes="(max-width:900px) calc(100vw - 48px), 560px" alt="Getekend crème kunststof kozijn met nieuwe houtnerffolie in de zon">
+          <canvas aria-hidden="true"></canvas>
+          <p class="kz-teller" aria-hidden="true"><span class="kz-jaar">0</span><span class="kz-eenheid">jaar zon</span></p>
+          <p class="k3d-zin is-leeg" aria-live="polite"></p>
+          <button class="k3d-opnieuw" type="button" hidden>Opnieuw</button>
+        </div>
+        <ol class="k3d-stappen" aria-label="Wat zon met folie doet, en hoe wij het herstellen">
+          <li><button type="button" data-stap="1"><span class="k3d-nr">1</span><span>Nieuw</span></button></li>
+          <li><button type="button" data-stap="2"><span class="k3d-nr">2</span><span>25 jaar zon</span></button></li>
+          <li><button type="button" data-stap="3"><span class="k3d-nr">3</span><span>Hersteld</span></button></li>
+        </ol>
+        <figcaption>Een animatie van wat de zon met folie doet.</figcaption>
+      </figure>
 
       <h2>Waar je het eerst ziet</h2>
       <ul class="vinklijst">

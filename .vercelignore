@@ -26,7 +26,7 @@ video
 /.gegenereerd
 __pycache__
 
-# De bron van de animaties en video's: niet online, alleen js/iwrap-animaties.js en js/kozijn-3d.js.
+# De bron van de animaties en video's: niet online, alleen js/kozijn-3d.js en de kaart.
 /beweging
 
 # Het auditrapport hoort niet online.

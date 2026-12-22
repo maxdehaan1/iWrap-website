@@ -300,7 +300,8 @@
       // land veegt erin
       var lp = seg(t, 0.15, 1.1, E.inOut);
       if (lp >= 1) clip.off(); else clip.set(lerp(-560, 620, lp), -1);
-      // titel
+      // titel (niet in de korte versie: die begint bij de aanvraag)
+      show(title, !o.kort);
       for (i = 0; i < tl.length; i++) {
         a = seg(t, 0.25 + i * 0.11, 0.7, E.out);
         var out = seg(t, T.book - 0.1 + i * 0.04, 0.45, E.in);
@@ -370,7 +371,7 @@
     var T = { book: 3.8, route: 7.7, routeD: 4.3 };
     T.iris = T.route + T.routeD + 0.35;            // de stip groeit tot het hele beeld mint is
     T.street = T.iris + 0.75;                      // straat veegt erin
-    var mapIn = new MapShot(st, root, { T: T, dest: o.dest });
+    var mapIn = new MapShot(st, root, { T: T, dest: o.dest, kort: o.kort });
     var iris = Ci(root, 0, 0, 0, K.mint);
     var extra = SC.klus.build ? SC.klus.build(st, root, T, o) : null;
     var rakel = new Rakel(root);

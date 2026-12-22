@@ -51,6 +51,6 @@ def token_geldig(token):
 
 
 def wachtwoord_klopt(invoer):
-    if not cfg.MAX_WACHTWOORD or not cfg.GEHEIM:
+    if not cfg.MAX_WACHTWOORD or not cfg.GEHEIM or not isinstance(invoer, str):
         return False
-    return hmac.compare_digest((invoer or "").encode("utf-8"), cfg.MAX_WACHTWOORD.encode("utf-8"))
+    return hmac.compare_digest(invoer.encode("utf-8"), cfg.MAX_WACHTWOORD.encode("utf-8"))

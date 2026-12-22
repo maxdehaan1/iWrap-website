@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------------------
-   De werkwijzefilm (homepage en /werkwijze): 22 seconden, van verweerd kozijn
-   via de aanvraag (foto, aanstrepen, vaste prijs, afspraak) tot oplevering, in
-   3D, met hetzelfde crème kozijn en dezelfde lucht als de rest van de site.
+   De werkwijzefilm (homepage): 16 seconden, van verweerd kozijn via de
+   aanvraag (foto, aanstrepen, vaste prijs) tot oplevering, in 3D, met hetzelfde
+   crème kozijn en dezelfde lucht als de rest van de site.
 
    Het beeld tekent js/kozijn-3d.js (window.iwrapKozijnWerkwijze, de bron staat in
    beweging/3d kozijn/src/g-werkwijze.js). Dit script speelt het af en laat de
@@ -21,8 +21,8 @@
   if (!film) return;
   var W3 = window.iwrapKozijnWerkwijze;
   var doek = film.querySelector(".film-doek");
-  var DUUR = W3 ? W3.duur : 22;
-  var BLOKKEN = W3 ? W3.blokken : [0, 2.6, 6.2, 10.0, 13.4, 16.0, 19.0, 20.2];
+  var DUUR = W3 ? W3.duur : 16;
+  var BLOKKEN = W3 ? W3.blokken : [0, 2.0, 4.3, 8.0, 10.6, 13.6, 14.6];
   // Het laatste blok is de eindkaart, het blok ervoor "Klaar".
   var SLOT = BLOKKEN[BLOKKEN.length - 1], KLAAR = BLOKKEN[BLOKKEN.length - 2];
   var kan = !!(W3 && doek && doek.getContext && W3.kan());
@@ -49,9 +49,9 @@
 
   /* Het canvas: op hooguit 1,5 keer de schermresolutie. Haalt een toestel het niet,
      dan tekenen we gelijkmatig elk tweede beeld (30 per seconde) in plaats van te haperen. */
-  var W = 0, H = 0, getekend = false, duurGem = 8, traag = false, overslaan = false;
+  var W = 0, H = 0, nabij = false, getekend = false, duurGem = 8, traag = false, overslaan = false;
   function maat() {
-    if (!kan) return;
+    if (!kan || !nabij) return;
     var r = doek.getBoundingClientRect();
     if (!r.width || !r.height) return;
     var dpr = Math.min(1.5, window.devicePixelRatio || 1);
@@ -102,6 +102,7 @@
     if (tijd >= DUUR) { loopt = false; cancelAnimationFrame(frame); werkKnop(); }
   }
   function speel() {
+    zetKlaar();
     if (tijd >= DUUR) tijd = 0;
     loopt = true;
     vorige = performance.now();
@@ -129,18 +130,27 @@
   // Voor de opname (video/opname.mjs) en de stappen onder de film.
   window.iwrapFilm = {
     duur: DUUR,
-    teken: function (t) { stop(); maat(); tijd = t; teken(t); },
-    speelVanaf: function (t) { stop(); tijd = klem(t, 0, DUUR); zelfGestopt = false; teken(tijd); speel(); }
+    teken: function (t) { stop(); nabij = true; maat(); tijd = t; teken(t); },
+    speelVanaf: function (t) { stop(); zetKlaar(); tijd = klem(t, 0, DUUR); zelfGestopt = false; teken(tijd); speel(); }
   };
 
   if (kan) {
     if (window.ResizeObserver) new ResizeObserver(function () { maat(); teken(tijd); }).observe(doek);
     else window.addEventListener("resize", function () { maat(); teken(tijd); });
   }
-  maat();
+
+  /* Het 3D-beeld klaarzetten kost een telefoon merkbaar rekentijd. Dat doen we pas als de film
+     bijna in beeld komt; tot dan staat de poster er (css/film.css). Wie niet naar beneden scrolt,
+     betaalt er dus ook niet voor. */
+  function zetKlaar() {
+    if (nabij) return;
+    nabij = true;
+    maat();
+    teken(tijd);
+  }
 
   // De opname begint niet vanzelf te lopen: die zet elk beeldje zelf neer.
-  if (/[?&]opname\b/.test(location.search)) { teken(0); return; }
+  if (/[?&]opname\b/.test(location.search)) { zetKlaar(); return; }
 
   var rustig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!kan || rustig || !("IntersectionObserver" in window)) {
@@ -149,11 +159,13 @@
     teken(DUUR);
     werkKnop();
     if (!kan && knop) knop.hidden = true;
+    if ("IntersectionObserver" in window) klaarzettenAlsNodig(); else zetKlaar();
     return;
   }
 
   teken(0);
   werkKnop();
+  klaarzettenAlsNodig();
   // Speelt vanzelf af zodra hij goed in beeld is, en pauzeert als je wegscrolt.
   new IntersectionObserver(function (rijen) {
     rijen.forEach(function (rij) {
@@ -161,4 +173,13 @@
       else if (!rij.isIntersecting && loopt) stop();
     });
   }, { threshold: 0.55 }).observe(film);
+
+  function klaarzettenAlsNodig() {
+    var kijker = new IntersectionObserver(function (rijen) {
+      if (!rijen.some(function (rij) { return rij.isIntersecting; })) return;
+      kijker.disconnect();
+      zetKlaar();
+    }, { rootMargin: "500px 0px" });
+    kijker.observe(film);
+  }
 })();

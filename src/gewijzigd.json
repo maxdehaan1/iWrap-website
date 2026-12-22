@@ -16,36 +16,36 @@
   "hash": "c70f08bf7281"
  },
  "index": {
-  "datum": "2026-11-28",
-  "hash": "f52a69f42b17"
+  "datum": "2026-12-22",
+  "hash": "99f5686843e7"
  },
  "kosten": {
-  "datum": "2026-11-18",
-  "hash": "28ec9c99ad52"
+  "datum": "2026-12-22",
+  "hash": "652e1b2636ee"
  },
  "kozijnmerken/index": {
   "datum": "2026-11-26",
   "hash": "6fb1f5ca3157"
  },
  "kunststof-kozijn-herstellen": {
-  "datum": "2026-11-26",
-  "hash": "97719b9699cc"
+  "datum": "2026-12-22",
+  "hash": "0dc776efe4f4"
  },
  "levensduur-kozijnfolie": {
-  "datum": "2026-11-26",
-  "hash": "fd23b69ef022"
+  "datum": "2026-12-22",
+  "hash": "d5b3a77d3f2c"
  },
  "max": {
   "datum": "2026-11-26",
   "hash": "bfa9b7b20db1"
  },
  "offerte": {
-  "datum": "2026-11-26",
-  "hash": "4109e3e76238"
+  "datum": "2026-12-22",
+  "hash": "5d24eff422c0"
  },
  "over-iwrap": {
-  "datum": "2026-11-26",
-  "hash": "da7025c4d95d"
+  "datum": "2026-12-22",
+  "hash": "9235385749c1"
  },
  "privacy": {
   "datum": "2026-11-26",
@@ -72,15 +72,15 @@
   "hash": "5ff9b47e6985"
  },
  "vve-en-woningcorporaties": {
-  "datum": "2026-11-28",
-  "hash": "9a8b03889f1c"
+  "datum": "2026-12-22",
+  "hash": "8b19313924cd"
  },
  "werkgebied": {
-  "datum": "2026-11-26",
-  "hash": "face1de480e9"
+  "datum": "2026-12-22",
+  "hash": "3bc13f5cf0b3"
  },
  "werkwijze": {
-  "datum": "2026-11-26",
-  "hash": "f8f79788c0ea"
+  "datum": "2026-12-22",
+  "hash": "5481fe59258e"
  }
 }

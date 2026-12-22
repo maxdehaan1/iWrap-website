@@ -193,12 +193,12 @@ html:not(.js) .video-zin{display:none;}
   30%{box-shadow:0 0 0 7px rgba(163,205,194,.95),var(--shadow);}
   100%{box-shadow:0 0 0 0 rgba(163,205,194,0),var(--shadow);}
 }
-.vve-voorbeeld{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;margin:30px 0 0;padding:16px;background:var(--white);border:1px solid var(--rand-zacht);border-radius:var(--radius);}
+.vve-voorbeeld{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:26px;align-items:center;margin:30px 0 0;padding:16px;background:var(--white);border:1px solid var(--rand-zacht);border-radius:var(--radius);}
 .vve-voorbeeld img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;}
 .vve-voorbeeld figcaption{font-size:1rem;color:var(--ink-soft);}
 .vve-voorbeeld figcaption b{color:var(--ink);}
 .vve-voorbeeld a{font-weight:600;color:var(--mint-ink);}
-@media (max-width:480px){ .vve-voorbeeld{grid-template-columns:96px 1fr;} }
+@media (max-width:700px){ .vve-voorbeeld{grid-template-columns:1fr;} .vve-voorbeeld img{aspect-ratio:4/3;} }
 
 /* Algemene voorwaarden ------------------------------------------------------ */
 .voorwaarden h2{scroll-margin-top:96px;font-size:1.25rem;}
@@ -216,6 +216,3 @@ html:not(.js) .video-zin{display:none;}
 .inhoud-kaart a{color:var(--ink-soft);text-decoration:none;}
 .inhoud-kaart a:hover{color:var(--mint-ink);text-decoration:underline;}
 @media (min-width:901px){ .voorwaarden ~ .zij{position:sticky;top:96px;} }
-
-/* Op een smal scherm een smallere foto naast de tekst, anders past "Etten-Leur" er niet naast. */
-@media (max-width:420px){ .vve-voorbeeld{grid-template-columns:90px 1fr;gap:14px;} }

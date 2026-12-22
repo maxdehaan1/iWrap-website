@@ -35,7 +35,7 @@ html,body{margin:0;background:#8a8f8e;font:11px/1 -apple-system,Helvetica,sans-s
 .wrapc{display:flex;flex-direction:column}
 .cell{position:relative;overflow:hidden}
 .lab{background:#333;color:#fff;padding:2px 4px;font-size:10px}
-</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=block"></head><body><div id="grid"></div><script src="../3d%20kozijn/kozijn3d.js"></script><script src="../3d%20kozijn/kozijn-klus.js"></script><script src="iwrap-video.js"></script><script>
+</style><style>@font-face{font-family:Montserrat;font-weight:500 700;font-display:block;src:url(../../fonts/montserrat-latin-83a31c81.woff2) format("woff2")}</style></head><body><div id="grid"></div><script src="../3d%20kozijn/kozijn3d.js"></script><script src="../3d%20kozijn/kozijn-klus.js"></script><script src="iwrap-video.js"></script><script>
 (async function () {
 try { await Promise.all([document.fonts.load("500 30px Montserrat"), document.fonts.load("600 30px Montserrat"), document.fonts.load("700 30px Montserrat")]); } catch (e) {}
 var q = new URLSearchParams(location.search);
@@ -71,7 +71,7 @@ frame = """<!doctype html><html><head><meta charset="utf-8"><style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
 #s{position:absolute;inset:0}
 #s svg{width:100%;height:100%;display:block}
-</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=block"></head><body><div id="s"></div><script src="../3d%20kozijn/kozijn3d.js"></script><script src="../3d%20kozijn/kozijn-klus.js"></script><script src="iwrap-video.js"></script><script>
+</style><style>@font-face{font-family:Montserrat;font-weight:500 700;font-display:block;src:url(../../fonts/montserrat-latin-83a31c81.woff2) format("woff2")}</style></head><body><div id="s"></div><script src="../3d%20kozijn/kozijn3d.js"></script><script src="../3d%20kozijn/kozijn-klus.js"></script><script src="iwrap-video.js"></script><script>
 window.FONTS = Promise.all([document.fonts.load("500 30px Montserrat"), document.fonts.load("600 30px Montserrat"), document.fonts.load("700 30px Montserrat")]).then(function () { return 1; }, function () { return 0; });
 var q = new URLSearchParams(location.search);
 var sc = iWrapMotion.create(q.get('scene'), JSON.parse(q.get('opts') || '{}'));

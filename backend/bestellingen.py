@@ -62,7 +62,7 @@ def beheerlink(b):
 
 
 def _klant(k):
-    k = k or {}
+    k = k if isinstance(k, dict) else {}
     uit = {veld: str(k.get(veld) or "").strip()[:120] for veld in
            ("naam", "email", "telefoon", "straat", "postcode", "plaats")}
     fout = []
@@ -101,7 +101,7 @@ def maak(invoer):
     klant, klantfouten = _klant(invoer.get("klant"))
     fouten = berekend["fouten"] + klantfouten
 
-    akkoord = invoer.get("akkoord") or {}
+    akkoord = invoer.get("akkoord") if isinstance(invoer.get("akkoord"), dict) else {}
     if not akkoord.get("gemeten"):
         fouten.append("Vink aan dat er gemeten is zoals in de meetinstructie; daar hangt de pasgarantie aan.")
     if not akkoord.get("voorwaarden"):

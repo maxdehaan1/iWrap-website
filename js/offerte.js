@@ -1154,7 +1154,7 @@
     kaart.innerHTML =
       '<div class="bedankt">' +
       '<div class="vink" aria-hidden="true"></div>' +
-      "<h2>Bedankt" + (naam ? ", " + naam.replace(/</g, "") : "") + "</h2>" +
+      '<h2 tabindex="-1">Bedankt' + (naam ? ", " + naam.replace(/</g, "") : "") + "</h2>" +
       "<p>Je aanvraag is binnen, met al je foto's. We bekijken ze en sturen je een offerte met " +
       "een vaste totaalprijs. Offertes maken we op maandag, onze kantoordag. Kunnen we iets niet " +
       "goed zien, dan bellen of mailen we je even.</p>" +
@@ -1165,6 +1165,8 @@
     var mail = kaart.querySelector(".bedankt-mail b");
     if (mail) mail.textContent = email;
     try { history.replaceState(null, "", "/offerte/bedankt"); } catch (e) {}
+    // De focus naar de kop, zodat een schermlezer meteen hoort dat het gelukt is.
+    kaart.querySelector(".bedankt h2").focus({ preventScroll: true });
     kaart.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
